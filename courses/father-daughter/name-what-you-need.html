@@ -62,6 +62,12 @@ main{padding:22px max(5vw,16px) 48px}
 .note{background:var(--panel);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0 16px;font-size:15px}
 .other{width:100%;margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);font-size:16px;min-height:44px}
 .other:focus{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);border-style:solid}
+.why{margin:4px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.why summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px;list-style:none;display:flex;align-items:center;gap:8px}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"+";color:var(--gold);font-size:20px;font-weight:700;width:14px}
+.why[open] summary::before{content:"–"}
+.why p,.why li{font-size:15px}
 .ex{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.45}
 .steplabel{font-size:14px;color:var(--muted);text-align:center;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
@@ -145,6 +151,7 @@ dialog h3{font-size:22px;margin-bottom:8px}
 </style>
 <dialog id="confirm">
   <h3>Share your story?</h3>
+  <p>Remember: you don’t have to share. Keeping it private is a complete choice.</p>
   <p>By confirming, you understand you are sharing your story with Shunammite Enterprises, LLC. It may be read by authorized Shunammite Enterprises personnel. It will not be distributed beyond authorized Shunammite Enterprises personnel.</p>
   <div class="nav"><button class="btn" id="cancelShare">Keep it private</button><button class="btn navy" id="confirmShare">Yes, share my story</button></div>
 </dialog>
@@ -207,6 +214,13 @@ function share(part){
   if(P.shared) return `<div class="share"><h3>Shared</h3><p class="status">Your story was shared with Shunammite Enterprises. (Prototype: nothing was sent.)</p></div>`;
   return `<div class="share"><h3>Keep private, or share with Kelly</h3>
   <p class="hint" style="margin:0">Default: <b>private, saved only in your workbook.</b> To share, you have to choose it.</p>
+  <div class="note" style="margin-top:12px"><b>This is yours.</b> This exercise is for you: your wholeness, your healing, your own honest look at where you are. No one else. You are not obligated in any way to share it. Whether you share or keep it private is completely up to you, and your course stays exactly the same either way.</div>
+  <details class="why"><summary>Thinking about sharing? A few things to consider</summary>
+    <p>Only you can decide whether sharing serves you. If you’re considering it, these questions may help you find your own reason, or realize you don’t have one:</p>
+    <ul><li>What would I want to happen after I share this?</li><li>Am I sharing because I want to, or because I feel I should?</li><li>Would I feel okay knowing this was read by authorized Shunammite Enterprises personnel?</li></ul>
+    <p>For example, some people share because they plan to book a one-on-one session with Kelly and want her to have their story first. That’s one person’s reason, not a reason you need to have.</p>
+    <p>Keeping it private is a complete choice. You never need to explain it.</p>
+  </details>
   <div id="shareBox"><button class="btn" id="wantShare" style="margin-top:12px">I want to share my story with Kelly</button></div></div>`;
 }
 function shareOpen(){
@@ -253,7 +267,9 @@ function render(){
       <div class="note"><b>Say it before you type it.</b> Speak your answer out loud first, to yourself and to God. Say what it really is, as best you can, however it comes out. There is power in voicing it. Then type it here.</div>
       <textarea id="godText" placeholder="Required. Be as honest as you can.">${esc(B.godText)}</textarea>
       <div class="quote">“If we are faithless, he remains faithful, for he cannot disown himself.”<small>2 Timothy 2:13 (NIV)</small></div>`;
-    if(i===6) h=`<h2>Your healing statement</h2><p class="lead">Saved to your workbook. You’ll come back to this at the end of Module 7.</p>${statement()}
+    if(i===6) h=`<h2>Your healing statement</h2>
+      <div class="note"><b>Where this came from.</b> You didn’t have to write this from scratch. It was put together from your own answers in steps 1 through 6: where you are (step 1), what you need, where you need it, and how you’ll know you’re healing (step 4), and how you see God and your father (steps 5 and 6).
+      <br><br>This is a snapshot of where you are today. It isn’t a verdict, and it isn’t set in stone. It’s a place to start. If something doesn’t sound right, go back and change your answer. It’s saved to your workbook, and you’ll come back to it at the end of Module 7 to see what has moved.</div>${statement()}
       <div class="nav" style="justify-content:flex-start"><button class="btn" id="copy">Copy statement</button></div>${share('before')}`;
   }else{
     const has=B.want||B.needs.length;
@@ -273,7 +289,8 @@ function render(){
       h=`<h2>Your review path</h2><p class="lead">${list.length?'Based on your answers, go back to these lessons. Take them slowly.':'Nothing is pulling you back right now. Well done.'}</p>
       <div class="path">${list.map(([x,why])=>`<div class="lesson"><span><b>Lesson ${x}: ${esc(L[x])}</b><small>Because: ${esc(why)}</small></span><button class="btn" data-go="${x}">Revisit</button></div>`).join('')}</div>
       <p class="status" id="went"></p>`;}
-    if(i===6) h=`<h2>Your healing statement, now</h2><p class="q">Now, I’ll know I’m healing when…</p><textarea id="ahealing" style="min-height:90px">${esc(A.healing||B.healing)}</textarea>
+    if(i===6) h=`<h2>Your healing statement, now</h2>
+      <div class="note"><b>Where this came from.</b> This statement brings together what you named at the start of the course and what you answered today. It shows where you are right now, not where you have to stay. Healing keeps moving, and so can this.</div><p class="q">Now, I’ll know I’m healing when…</p><textarea id="ahealing" style="min-height:90px">${esc(A.healing||B.healing)}</textarea>
       ${statement(null,true)}${share('after')}
       <div class="share"><h3>Ready for the next step?</h3><p>The 90-Day Becoming Whole Pathway is a structured process to keep building from here.</p></div>`;
   }
