@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name What You Need</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, private, steady: a guided workbook page, not a quiz
+   IDEA the book cover's cracked bulb: broken, still lit. Each step seals a crack in gold and the glow grows
+   PICTURE cover artwork as the header; line-art bulb as the progress mark
+   COLOUR deep plum + violet from the cover, gold light, champagne text and panels
+   TYPE Cormorant Garamond (cover serif) + Montserrat
+   LAYOUT one calm column: tabs, arch band, step card, nav; same order on a phone */
+:root{color-scheme:light dark;--plum:#1E1230;--violet:#3B2458;--amethyst:#5B3E86;--gold:#D4AF37;--glow:#F3D37A;--champ:#F2E6D4;--navy:#0B1D34;--bg:light-dark(#F8F4F0,#140C21);--ink:light-dark(#24173A,#F2E6D4);--panel:light-dark(#EFE6F2,#21163A);--line:light-dark(#E0D3E3,#382A52);--muted:light-dark(#625A6E,#BDB1C9);--card:light-dark(#ffffff,#1A1129)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:0;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;isolation:isolate;overflow:hidden;color:var(--champ);padding:34px max(5vw,16px) 0;background:radial-gradient(80% 120% at 80% 30%,#4A2E6E,var(--plum) 70%)}
+.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:min(62%,760px);background:url(assets/cover-banner.jpg) center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+@media(max-width:640px){.top::before{width:100%;opacity:.38;-webkit-mask-image:none;mask-image:none}}
+.top .eyebrow{font:600 11px/1.5 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-style:normal;max-width:34ch}
+.rule{width:120px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:14px 0}
+.wrap{max-width:780px;margin:0 auto}
+.top h1{font-size:clamp(38px,6vw,56px);color:#FBF5EA;font-weight:600;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.top p{margin:0 0 22px;color:#E6D9C4;max-width:46ch;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;line-height:1.35}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:#E6D9C4;letter-spacing:.02em;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 2px 0 var(--gold)}
+.tab:hover:not([aria-selected=true]){color:var(--glow)}
+.sample{font-size:13px;color:var(--muted);margin:10px 0 0}
+</style>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Fixing the Toxic Father–Daughter Relationship</p>
+  <h1>Name What You Need</h1>
+  <div class="rule"></div>
+  <p>A course workbook exercise. Truth, boundaries, identity, and restoration, one honest step at a time.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-before" aria-selected="true">Starting the course</button>
+    <button class="tab" role="tab" id="tab-after" aria-selected="false">Finishing the course</button>
+  </div>
+</div></header>
+
+<style>
+main{padding:22px max(5vw,16px) 48px}
+.private{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.private svg{flex:none;margin-top:2px;color:var(--gold)}
+.private{border-left:3px solid var(--gold)}
+.arch{margin:22px auto 4px;width:120px}
+.arch svg{width:100%;height:auto;display:block;overflow:visible}
+.ex{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.45}
+.steplabel{font-size:14px;color:var(--muted);text-align:center;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
+.card{box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent),0 12px 40px -24px rgba(30,18,48,.45)}
+.card h2{font-size:clamp(30px,4.4vw,40px);margin-bottom:6px;padding-bottom:12px;background:linear-gradient(90deg,var(--gold),transparent) left bottom/90px 1px no-repeat;margin-bottom:16px}
+.lead{color:var(--muted);margin:0 0 18px}
+.q{font-weight:600;margin:20px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.opt input{accent-color:var(--gold);width:20px;height:20px;margin-top:2px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--violet);color:#FBF5EA;border-color:var(--violet)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--gold);color:#1E1230}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--gold);color:#1E1230;border-color:var(--gold)}}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
+textarea:focus,button:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:16px 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.4}
+.quote small{display:block;font-family:Montserrat,sans-serif;font-size:13px;color:var(--muted);margin-top:6px}
+.pairs{display:grid;gap:10px;margin-top:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;background:var(--panel);border-radius:12px;padding:12px 14px}
+.pair b{font-weight:600}
+.pair span small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(180deg,var(--glow),var(--gold));border-color:var(--gold);color:#1E1230;box-shadow:0 6px 18px -8px rgba(212,175,55,.7)}
+.btn.navy{background:var(--violet);border-color:var(--violet);color:#FBF5EA}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.link{border:0;padding-inline:4px;text-decoration:underline;font-weight:500}
+</style>
+<main><div class="wrap">
+  <div class="private" id="private">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2h1v12H5V10h1zm2 0h8V8a4 4 0 1 0-8 0v2z" fill="currentColor"/></svg>
+    <span><b>Private to you.</b> Everything here is saved only in your workbook. Nothing is shared with anyone unless you choose to share it and confirm.</span>
+  </div>
+  <div class="arch" aria-hidden="true"><svg id="arch" viewBox="0 0 200 200"></svg></div>
+  <div class="steplabel" id="steplabel"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <div class="nav">
+    <button class="btn" id="back">Back</button>
+    <button class="btn primary" id="next">Continue</button>
+  </div>
+  <p class="sample">Test build: answers save in this browser only. In the course they save to the student's GrowthHub365 workbook, and "Share" will send to Shunammite Enterprises.</p>
+</div></main>
+<style>
+.foot{background:var(--navy);color:#cbbfa8;padding:18px max(5vw,16px);font-size:13px}
+.foot span{max-width:62ch}
+.foot .wrap{display:flex;gap:10px 18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.foot b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;color:var(--gold);letter-spacing:.06em;font-weight:600}
+</style>
+<footer class="foot"><div class="wrap"><b>SHUNAMMITE ENTERPRISES</b><span>I, Kelly Smith, am not a licensed psychologist or medical doctor. This work is born from my own personal experiences and spiritual journey. The information herein is intended to support your healing, but it is not a substitute for professional medical or psychiatric care. I strongly encourage readers to seek guidance from licensed professionals. © Kelly E. Smith</span></div></footer>
+
+<style>
+.statement{background:radial-gradient(120% 90% at 85% 0%,rgba(243,211,122,.22),transparent 55%),linear-gradient(160deg,var(--violet),var(--plum));color:#FBF5EA;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:16px;padding:clamp(18px,4vw,30px);margin-top:6px}
+.statement h3{color:var(--glow);font-size:26px;margin-bottom:10px}
+.statement p{margin:8px 0}
+.statement .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.statement .tags span{border:1px solid #D4AF3780;border-radius:999px;padding:3px 10px;font-size:14px}
+.share{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px}
+.share h3{font-size:20px;margin-bottom:6px}
+.disclose{background:var(--panel);border-radius:12px;padding:14px;margin-top:12px;font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.check input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin-top:2px}
+.status{margin-top:10px;font-weight:600}
+.path{display:grid;gap:10px;margin-top:12px}
+.lesson{border-left:3px solid var(--gold)!important;display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex-wrap:wrap}
+.lesson small{display:block;color:var(--muted);font-size:13px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:10px}
+.compare div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.compare small{color:var(--muted);font-size:13px;display:block}
+.rate{display:grid;gap:10px;margin-top:10px}
+.rate .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(20,12,33,.72);backdrop-filter:blur(2px)}
+dialog{border-top:3px solid var(--gold)}
+dialog h3{font-size:22px;margin-bottom:8px}
+</style>
+<dialog id="confirm">
+  <h3>Share your story?</h3>
+  <p>By confirming, you understand you are sharing your story with Shunammite Enterprises, LLC. It may be read by authorized Shunammite Enterprises personnel. It will not be distributed beyond authorized Shunammite Enterprises personnel.</p>
+  <div class="nav"><button class="btn" id="cancelShare">Keep it private</button><button class="btn navy" id="confirmShare">Yes, share my story</button></div>
+</dialog>
+
+<script>
+{
+const KEY='fdc-name-what-you-need';
+const blankState=()=>({mode:'before',step:0,before:{stage:'',want:'',story:'',ack:false,needs:[],areas:[],healing:'',father:[],good:[],god:{},godSrc:{},godText:'',shared:false},after:{want:'',god:{},reasons:[],rate:{},healing:'',shared:false}});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY+'-v2'))||blankState()}catch(e){S=blankState()}
+const save=()=>{try{localStorage.setItem(KEY+'-v2',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const STAGES=[['start','I’m just starting','“I haven’t even tried to reach out yet. I just know something needs to change.”'],['middle','I’m somewhere in the middle','“We’ve had some contact. Maybe a few talks. Some went okay, some didn’t. Maybe I’ve started counseling, on my own or with others.”'],['fixed','I’ve had some kind of fix','“I’ve had a breakthrough. Maybe we finally talked things through. Or maybe the breakthrough was in me: I realized this is repairable, or I realized I’m done, and I can still heal.”']];
+const WANTS=[['repair','I want to try to repair the relationship'],['unsure','I’m not sure yet'],['nocontact','I don’t want contact, but I want to heal'],['fixedheal','It’s been fixed in some way, and I’m still healing'],['cannot','He has passed away or can’t take part']];
+const NEEDS=['Safety','Peace','Wholeness','Belonging','Being chosen','Trust in God as Father','Rest','A voice','Freedom from shame','Stability','Tenderness','Worth'];
+const AREAS=['My relationship with God','Romantic relationships','Friendships','Parenting','Work and leadership','My body and nervous system','Money and provision','How I see myself'];
+const HEAL=['I can rest without bracing.','I can pray “Father” without flinching.','I can say no without guilt.','I stop auditioning for love.','I can hear his name without my body reacting.','I believe I was wanted.'];
+const FATHER={Absent:['John 14:18','I will not leave you as orphans; I will come to you.'],Unpredictable:['Numbers 23:19','God is not human, that he should lie, not a human being, that he should change his mind.'],'Broke promises':['2 Timothy 2:13','If we are faithless, he remains faithful, for he cannot disown himself.'],Conditional:['Romans 5:8','But God demonstrates his own love for us in this: While we were still sinners, Christ died for us.'],'Harsh or critical':['Psalm 103:13','As a father has compassion on his children, so the LORD has compassion on those who fear him.'],Silent:['Jeremiah 33:3','Call to me and I will answer you and tell you great and unsearchable things you do not know.'],Distant:['Psalm 34:18','The LORD is close to the brokenhearted and saves those who are crushed in spirit.'],'Left us':['Hebrews 13:5','Never will I leave you; never will I forsake you.']};
+const L={'1.2':'When Peace Becomes a Performance','1.3':'The New Name They Put on Us','2.1':'The Other Girls','2.2':'The Father You Keep Trying to Earn','2.3':'Map Your Loop','3.2':'Forgiveness Without Access','3.3':'The Door, the Lock, the Key','3.4':'The Ringing','4.1':'When He Never Changes','4.2':'Show Me the Fruit','4.3':'Your Door Path','5.1':'Reparenting: Letting God Father You Now','5.2':'The Orphan Seat at the Table','5.3':'Ask With Your Whole Chest','6.1':'The Name He Calls You','6.2':'The Tenderness You Were Missing','6.3':'The Funeral You Never Got','7.1':'Breaking the Cycle','7.2':'Love After the Wound','7.3':'Your Restoration Blueprint'};
+const NEEDMAP={'Safety':['3.3','3.4'],'Peace':['3.4','4.1'],'Wholeness':['7.3','5.1'],'Belonging':['5.2','5.1'],'Being chosen':['2.1','6.1'],'Trust in God as Father':['5.1','5.3'],'Rest':['5.2','6.2'],'A voice':['5.3','1.2'],'Freedom from shame':['1.3','6.1'],'Stability':['7.3','3.3'],'Tenderness':['6.2'],'Worth':['2.2','6.1']};
+const REASONS=[['I’m still waiting for him to change',['4.1','4.2']],['I feel guilty holding boundaries',['3.2','3.3']],['Old reactions still take over',['3.4']],['I still feel I have to earn love',['2.2','2.3']],['It’s hard to trust God as Father',['5.1','5.3']],['Grief keeps coming back',['6.3','4.1']],['I keep repeating old patterns in relationships',['7.2','7.1']],['Shame still tells me who I am',['1.3','6.1']],['I’m still not sure which door is mine',['3.2','4.3']]];
+const GODQ=[['I find it hard to trust God fully.',-1,['5.1','5.3']],['I’m afraid God will let me down or break my heart.',-1,['5.1','3.4']],['I hold back from God so I can’t be disappointed.',-1,['5.3','5.2']],['I feel I have to earn God’s love.',-1,['2.2','5.1']],['I expect God to be distant or silent when I need Him.',-1,['5.2','4.1']],['I believe God is angry or disappointed with me.',-1,['6.1','6.2']],['I feel safe calling God “Father.”',1,['5.1']],['I believe God wants me.',1,['6.1','2.1']],['I can bring God my needs without shame.',1,['5.3','1.3']]];
+const ANS=['True for me','Sometimes','Not true for me'];
+const SRC=['My father','Someone else','Church or teaching','I’m not sure'];
+const GOOD=['Provided for us','Protected us','Loving, but limited','Tried in his own way','Present and safe'];
+const wound=(k,a)=>a&&(GODQ[k][1]<0?a!=='Not true for me':a!=='True for me');
+const STORYP={start:'What happened between you and your father, in your own words? Where does it stand today?',middle:'What has changed so far, and what hasn’t? Where does it stand today?',fixed:'What was fixed? What can’t be restored? Where do things stand today?'};
+
+const BEFORE=['Where you are','Your side','The truth first','Name it','You and God','Your father and God','Your statement'];
+const AFTER=['Where you started','Where you are now','You and God, now','What’s still holding you','Your needs, revisited','Your review path','Your statement now'];
+const godTable=(part,src)=>`<div class="opts">${GODQ.map(([q],k)=>{const a=S[part].god[k];return `<div class="opt" style="display:block;cursor:default"><b>${esc(q)}</b>
+  ${part==='after'&&S.before.god[k]?`<small class="hint" style="display:block">At the start: ${esc(S.before.god[k])}</small>`:''}
+  <div class="seg" data-god="${k}" style="margin-top:8px">${ANS.map(r=>`<button type="button" class="chip" aria-pressed="${a===r}" data-v="${r}">${r}</button>`).join('')}</div>
+  ${src&&wound(k,a)?`<p class="hint" style="margin-top:10px">Where do you think this came from?</p><div class="seg" data-src="${k}">${SRC.map(r=>`<button type="button" class="chip" aria-pressed="${S.before.godSrc[k]===r}" data-v="${r}">${r}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
+const gate=()=>{const B=S.before,A=S.after,i=S.step;
+  if(S.mode==='before'&&i===4)return GODQ.every((_,k)=>B.god[k])?'':'Answer every statement to continue.';
+  if(S.mode==='before'&&i===5)return (B.godText||'').trim().length>=20?'':'This one isn’t optional. Write a few honest sentences to continue.';
+  if(S.mode==='after'&&i===2)return GODQ.every((_,k)=>A.god[k])?'':'Answer every statement to continue.';
+  return '';};
+const steps=()=>S.mode==='before'?BEFORE:AFTER;
+const $=id=>document.getElementById(id);
+const radio=(name,list,val)=>`<div class="opts">${list.map(([v,t,ex])=>`<label class="opt"><input type="radio" name="${name}" value="${v}" ${val===v?'checked':''}><span>${t}${ex?`<small class="ex">${ex}</small>`:''}</span></label>`).join('')}</div>`;
+const chips=(group,list,sel)=>`<div class="chips" data-group="${group}">${list.map(t=>`<button type="button" class="chip" aria-pressed="${sel.includes(t)}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+const label=(list,v)=>(list.find(x=>x[0]===v)||[,'—'])[1];
+
+function statement(d,now){
+  const B=S.before;
+  return `<div class="statement"><h3>${now?'My healing statement, now':'My healing statement'}</h3>
+  <p><b>Where I am:</b> ${esc(label(WANTS,now?S.after.want:B.want))}</p>
+  <p><b>What I need:</b></p><div class="tags">${(B.needs.length?B.needs:['Not named yet']).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+  <p><b>Where I need it:</b> ${esc(B.areas.join(', ')||'Not named yet')}</p>
+  <p><b>I’ll know I’m healing when:</b> ${esc((now?S.after.healing:B.healing)||'…')}</p>
+  ${B.godText?`<p><b>How I see God ${now?'(at the start)':'right now'}:</b> ${esc(B.godText.length>220?B.godText.slice(0,220)+'…':B.godText)}</p>`:''}
+  ${B.father.length?`<p><b>My Father is not like my earthly father.</b> ${B.father.map(f=>`${esc(FATHER[f][0])}`).join(' · ')}</p>`:''}</div>`;
+}
+function share(part){
+  const P=S[part];
+  if(P.shared) return `<div class="share"><h3>Shared</h3><p class="status">Your story was shared with Shunammite Enterprises. (Prototype: nothing was sent.)</p></div>`;
+  return `<div class="share"><h3>Keep private, or share with Kelly</h3>
+  <p class="hint" style="margin:0">Default: <b>private, saved only in your workbook.</b> To share, you have to choose it.</p>
+  <div id="shareBox"><button class="btn" id="wantShare" style="margin-top:12px">I want to share my story with Kelly</button></div></div>`;
+}
+function shareOpen(){
+  $('shareBox').innerHTML=`<div class="disclose"><b>Before you share.</b> Sharing sends your story and healing statement to Shunammite Enterprises, LLC. It may be read by authorized Shunammite Enterprises personnel and will not be distributed beyond them. It will not be published or used publicly without your separate written permission.</div>
+  <label class="check"><input type="checkbox" id="agree"><span>I understand I am sharing my story with Shunammite Enterprises, LLC and its authorized personnel.</span></label>
+  <div class="nav"><button class="btn" id="neverMind">Keep it private</button><button class="btn navy" id="submitShare" disabled>Submit and share</button></div>`;
+}
+
+function render(){
+  const st=steps(), i=S.step, c=$('card');
+  $('tab-before').setAttribute('aria-selected',S.mode==='before');$('tab-after').setAttribute('aria-selected',S.mode==='after');
+  $('steplabel').textContent=`Step ${i+1} of ${st.length} · ${st[i]}`;
+  drawArch(st.length,i);
+  const B=S.before,A=S.after;let h='';
+  if(S.mode==='before'){
+    if(i===0) h=`<h2>Where are you right now?</h2><p class="lead">There are no right or wrong answers here. Your choice doesn’t lock you into anything or grade you. It’s just a guide for where to start, and you’ll come back to it at the end of the course. The examples below are only there to give you a feel for each one.</p>
+      <p class="q">Where are you in this journey?</p>${radio('stage',STAGES,B.stage)}
+      <p class="q">Where are you with wanting to fix the relationship?</p>${radio('want',WANTS,B.want)}`;
+    if(i===1) h=`<h2>Your side of the story</h2><p class="lead">Optional. Tell as much or as little as you want. You can skip this and come back.</p>
+      <p class="q">${esc(STORYP[B.stage]||STORYP.start)}</p><textarea id="story" placeholder="Write here…">${esc(B.story)}</textarea>`;
+    if(i===2) h=`<h2>The truth before the wish</h2>
+      <div class="quote">Fixing and restoration are two different things. Some gaps can’t be filled. They can be bridged. I can never get back the father I needed in my preteen years, my teenage years, my early adult years. That father, the one he should have been, isn’t coming back.<small>Kelly E. Smith</small></div>
+      <p>So build what comes next around <b>what you need</b>, not around what you hope the relationship will become. What you picture for the relationship may never come to be. What you need can still be met, because God is a Father unlike any earthly one.</p>
+      <label class="check"><input type="checkbox" id="ack" ${B.ack?'checked':''}><span>I understand. I’m building this around what I need.</span></label>`;
+    if(i===3) h=`<h2>Name it</h2><p class="lead">Not “closure.” Name the real thing.</p>
+      <p class="q">What do you need most? <span class="hint">(choose up to 3)</span></p>${chips('needs',NEEDS,B.needs)}
+      <p class="q">Where do you need it?</p>${chips('areas',AREAS,B.areas)}
+      <p class="q">I’ll know I’m healing when…</p>${chips('healpick',HEAL,[])}<p class="hint">Tap one to add it, or write your own.</p>
+      <textarea id="healing" style="min-height:90px;margin-top:10px">${esc(B.healing)}</textarea>`;
+    if(i===4) h=`<h2>You and God</h2>
+      <div class="quote">For a long time, my thoughts about God were tied to my thoughts about my father. I didn’t want to trust God, because I didn’t want Him to let me down. I didn’t want Him to break my heart. I didn’t want Him to turn out to be just like my earthly father.<small>Kelly E. Smith</small></div>
+      <p class="lead">Be honest with yourself and honest before God. There are no wrong answers, only true ones. This step is required.</p>${godTable('before',true)}`;
+    if(i===5) h=`<h2>Your father and God</h2><p class="lead">For most of us, the only picture of “father” we had was our own, or the lack of one. That picture gets laid over God, for good, for bad, or somewhere in between.</p>
+      <p class="q">What was hard about my earthly father?</p>${chips('father',Object.keys(FATHER),B.father)}
+      <p class="q">What was good about him, if anything?</p>${chips('good',GOOD,B.good)}
+      <div class="pairs">${B.father.map(f=>`<div class="pair"><b>${esc(f)}</b><span>“${esc(FATHER[f][1])}”<small>${esc(FATHER[f][0])} (NIV)</small></span></div>`).join('')}
+      ${B.good.length?`<div class="pair"><b>Where he was good</b><span>“If you, then, though you are evil, know how to give good gifts to your children, how much more will your Father in heaven give good gifts to those who ask him!”<small>Matthew 7:11 (NIV)</small></span></div>`:''}</div>
+      <p class="q">In your own words: how do you think about God right now? How do those thoughts connect to your relationship, or lack of one, with your earthly father?</p>
+      <textarea id="godText" placeholder="Required. Be as honest as you can.">${esc(B.godText)}</textarea>
+      <div class="quote">“If we are faithless, he remains faithful, for he cannot disown himself.”<small>2 Timothy 2:13 (NIV)</small></div>`;
+    if(i===6) h=`<h2>Your healing statement</h2><p class="lead">Saved to your workbook. You’ll come back to this at the end of Module 7.</p>${statement()}
+      <div class="nav" style="justify-content:flex-start"><button class="btn" id="copy">Copy statement</button></div>${share('before')}`;
+  }else{
+    const has=B.want||B.needs.length;
+    if(i===0) h=`<h2>Where you started</h2><p class="lead">This is what you wrote at the beginning of the course.</p>
+      ${has?statement():`<p>No starting point is saved yet.</p><button class="btn" id="loadSample">Load a sample starting point</button><p class="hint">Sample answers, for this prototype only.</p>`}`;
+    if(i===1) h=`<h2>Where are you now?</h2><p class="lead">Now that you’ve gone through the course, where are you with wanting to fix the relationship?</p>${radio('awant',WANTS,A.want)}
+      ${A.want?`<div class="compare"><div><small>When you started</small>${esc(label(WANTS,B.want))}</div><div><small>Now</small>${esc(label(WANTS,A.want))}</div></div><p class="hint">${A.want===B.want?'You’re in the same place. That’s not failure. The next step helps you see why.':'You’ve moved. Notice that, and keep going.'}</p>`:''}`;
+    if(i===2){const moved=GODQ.filter((_,k)=>B.god[k]&&A.god[k]&&wound(k,B.god[k])&&!wound(k,A.god[k])).length;
+      h=`<h2>You and God, now</h2><p class="lead">Same statements as the beginning. Answer for where you are today, honestly.</p>${godTable('after',false)}
+      ${GODQ.every((_,k)=>A.god[k])?`<p class="status">${moved?`${moved} of these moved toward trust since you started.`:'These haven’t moved much yet. That’s worth noticing, not hiding. Your review path will point you back to the lessons for them.'}</p>`:''}`;}
+    if(i===3) h=`<h2>What’s still holding you?</h2><p class="lead">Choose any that are true. Each one points you back to the lessons built for it.</p>
+      <div class="opts">${REASONS.map(([t],k)=>`<label class="opt"><input type="checkbox" class="reason" value="${k}" ${A.reasons.includes(k)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+    if(i===4) h=`<h2>Your needs, revisited</h2><p class="lead">How much has each need been met?</p>
+      <div class="rate">${(B.needs.length?B.needs:['Peace']).map(n=>`<div class="row"><b>${esc(n)}</b><div class="seg" data-need="${esc(n)}">${['Not yet','Some','A lot'].map(r=>`<button type="button" class="chip" aria-pressed="${A.rate[n]===r}" data-v="${r}">${r}</button>`).join('')}</div></div>`).join('')}</div>`;
+    if(i===5){const ids=[];GODQ.forEach(([q,,ls],k)=>{if(wound(k,A.god[k]))ls.forEach(x=>ids.push([x,'You and God: “'+q+'” ('+A.god[k]+')']))});A.reasons.forEach(k=>REASONS[k][1].forEach(x=>ids.push([x,REASONS[k][0]])));Object.entries(A.rate).forEach(([n,r])=>{if(r!=='A lot')(NEEDMAP[n]||[]).forEach(x=>ids.push([x,'Your need: '+n]))});
+      const seen=new Map();ids.forEach(([x,why])=>{if(!seen.has(x))seen.set(x,why)});const list=[...seen].sort((a,b)=>parseFloat(a[0])-parseFloat(b[0]));
+      h=`<h2>Your review path</h2><p class="lead">${list.length?'Based on your answers, go back to these lessons. Take them slowly.':'Nothing is pulling you back right now. Well done.'}</p>
+      <div class="path">${list.map(([x,why])=>`<div class="lesson"><span><b>Lesson ${x}: ${esc(L[x])}</b><small>Because: ${esc(why)}</small></span><button class="btn" data-go="${x}">Revisit</button></div>`).join('')}</div>
+      <p class="status" id="went"></p>`;}
+    if(i===6) h=`<h2>Your healing statement, now</h2><p class="q">Now, I’ll know I’m healing when…</p><textarea id="ahealing" style="min-height:90px">${esc(A.healing||B.healing)}</textarea>
+      ${statement(null,true)}${share('after')}
+      <div class="share"><h3>Ready for the next step?</h3><p>The 90-Day Becoming Whole Pathway is a structured process to keep building from here.</p></div>`;
+  }
+  c.innerHTML=h;
+  $('back').disabled=i===0;$('next').textContent=i===st.length-1?'Save to workbook':'Continue';
+  save();
+}
+
+function drawArch(n,i){
+  const s=$('arch'),g=i/(n-1);
+  const cracks=['M100 98 L92 112 L97 124','M80 110 L90 116 L86 130','M120 108 L110 118 L114 132','M74 138 L86 142 L84 156','M126 140 L114 146 L118 160','M92 150 L100 162 L96 174','M108 156 L104 168 L112 176'];
+  let c='';for(let k=0;k<cracks.length;k++){const on=k<=Math.round(g*(cracks.length-1))&&k<=i;
+    c+=`<path d="${cracks[k]}" fill="none" stroke="${on?'#F3D37A':'currentColor'}" stroke-opacity="${on?1:.35}" stroke-width="${on?2.2:1.2}" stroke-linecap="round" stroke-linejoin="round"${on?' filter="url(#gl)"':''}/>`;}
+  s.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#F3D37A" stop-opacity=".95"/><stop offset=".35" stop-color="#D4AF37" stop-opacity=".45"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g style="color:var(--muted)">
+  <circle cx="100" cy="132" r="${40+g*50}" fill="url(#halo)" opacity="${.12+g*.8}"/>
+  <path d="M100 0 V30" stroke="#D4AF37" stroke-width="1.5"/>
+  <path d="M88 30 h24 v32 h-24z M88 38 h24 M88 46 h24 M88 54 h24" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M90 62 V78 C90 92 62 102 62 132 C62 162 80 184 100 184 C120 184 138 162 138 132 C138 102 110 92 110 78 V62" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M95 64 V100 L100 112 L105 100 V64" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="${.5+g*.5}"/>
+  <circle cx="100" cy="114" r="${3+g*5}" fill="#FFF3C4" opacity="${.35+g*.65}" filter="url(#gl)"/>
+  ${c}</g>`;
+}
+
+document.addEventListener('change',e=>{const t=e.target,B=S.before,A=S.after;
+  if(t.name==='stage')B.stage=t.value; if(t.name==='want')B.want=t.value; if(t.name==='awant'){A.want=t.value;render();}
+  if(t.id==='ack')B.ack=t.checked; if(t.classList.contains('reason')){const k=+t.value;A.reasons=t.checked?[...A.reasons,k]:A.reasons.filter(x=>x!==k)}
+  if(t.id==='agree')$('submitShare').disabled=!t.checked; save();});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='story')S.before.story=t.value;if(t.id==='healing')S.before.healing=t.value;if(t.id==='ahealing')S.after.healing=t.value;if(t.id==='godText')S.before.godText=t.value;save();});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const B=S.before,A=S.after;
+  const g=t.closest('.chips')?.dataset.group, seg=t.closest('.seg');
+  if(g==='healpick'){B.healing=(B.healing?B.healing.trim()+' ':'')+t.dataset.v;render();return;}
+  if(g){const arr=B[g],v=t.dataset.v,on=arr.includes(v);
+    if(!on&&g==='needs'&&arr.length>=3)return;
+    B[g]=on?arr.filter(x=>x!==v):[...arr,v];render();return;}
+  if(seg&&seg.dataset.god!==undefined){S[S.mode].god[seg.dataset.god]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
+  if(seg&&seg.dataset.src!==undefined){B.godSrc[seg.dataset.src]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
+  if(seg){A.rate[seg.dataset.need]=t.dataset.v;render();return;}
+  if(t.id==='tab-before'||t.id==='tab-after'){S.mode=t.id==='tab-before'?'before':'after';S.step=0;render();return;}
+  if(t.id==='back'&&S.step>0){S.step--;render();scrollTo({top:0});return;}
+  if(t.id==='next'){const msg=gate();if(msg){$('steplabel').textContent=msg;$('steplabel').style.color='#9a3b2f';scrollTo({top:0});return;}$('steplabel').style.color='';if(S.step<steps().length-1){S.step++;render();scrollTo({top:0});}else{$('steplabel').textContent='Saved to your workbook.';}return;}
+  if(t.id==='loadSample'){Object.assign(B,{stage:'middle',want:'unsure',needs:['Peace','Trust in God as Father','Worth'],areas:['My relationship with God','Romantic relationships'],healing:'I can pray “Father” without flinching.',father:['Absent','Conditional'],good:['Provided for us'],god:{0:'True for me',1:'True for me',2:'Sometimes',3:'True for me',4:'Sometimes',5:'Not true for me',6:'Sometimes',7:'Sometimes',8:'Not true for me'},godSrc:{0:'My father',1:'My father',3:'Church or teaching'},godText:'I believe God is real, but I keep Him at a distance. If I let Him close, I expect Him to leave the way my father did.'});render();return;}
+  if(t.id==='copy'){navigator.clipboard?.writeText($('card').querySelector('.statement').innerText).then(()=>{t.textContent='Copied'},()=>{t.textContent='Copy not allowed here'});return;}
+  if(t.id==='wantShare'){shareOpen();return;}
+  if(t.id==='neverMind'){render();return;}
+  if(t.id==='submitShare'){$('confirm').showModal();return;}
+  if(t.id==='cancelShare'){$('confirm').close();render();return;}
+  if(t.id==='confirmShare'){S[S.mode].shared=true;$('confirm').close();render();return;}
+  if(t.dataset.go){$('went').textContent=`In the course, this opens Lesson ${t.dataset.go}: ${L[t.dataset.go]}.`;return;}
+});
+render();
+}
+</script>
+</body>
+</html>
