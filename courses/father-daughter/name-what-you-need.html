@@ -59,6 +59,9 @@ main{padding:22px max(5vw,16px) 48px}
 .private{border-left:3px solid var(--gold)}
 .arch{margin:22px auto 4px;width:120px}
 .arch svg{width:100%;height:auto;display:block;overflow:visible}
+.note{background:var(--panel);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0 16px;font-size:15px}
+.other{width:100%;margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);font-size:16px;min-height:44px}
+.other:focus{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);border-style:solid}
 .ex{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.45}
 .steplabel{font-size:14px;color:var(--muted);text-align:center;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
@@ -157,12 +160,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 const STAGES=[['start','I’m just starting','“I haven’t even tried to reach out yet. I just know something needs to change.”'],['middle','I’m somewhere in the middle','“We’ve had some contact. Maybe a few talks. Some went okay, some didn’t. Maybe I’ve started counseling, on my own or with others.”'],['fixed','I’ve had some kind of fix','“I’ve had a breakthrough. Maybe we finally talked things through. Or maybe the breakthrough was in me: I realized this is repairable, or I realized I’m done, and I can still heal.”']];
 const WANTS=[['repair','I want to try to repair the relationship'],['unsure','I’m not sure yet'],['nocontact','I don’t want contact, but I want to heal'],['fixedheal','It’s been fixed in some way, and I’m still healing'],['cannot','He has passed away or can’t take part']];
-const NEEDS=['Safety','Peace','Wholeness','Belonging','Being chosen','Trust in God as Father','Rest','A voice','Freedom from shame','Stability','Tenderness','Worth'];
-const AREAS=['My relationship with God','Romantic relationships','Friendships','Parenting','Work and leadership','My body and nervous system','Money and provision','How I see myself'];
-const HEAL=['I can rest without bracing.','I can pray “Father” without flinching.','I can say no without guilt.','I stop auditioning for love.','I can hear his name without my body reacting.','I believe I was wanted.'];
+const NEEDS=['Safety','Peace','Wholeness','Belonging','Being chosen','Trust in God as Father','Rest','A voice','Freedom from shame','Stability','Tenderness','Worth','Acceptance','Protection','Hope','Healing from grief'];
+const AREAS=['My relationship with God','Romantic relationships','Friendships','Parenting','Work and leadership','My body and nervous system','Money and provision','How I see myself','My family','Church and ministry','My health','Making decisions'];
+const HEAL=['I can rest without bracing.','I can pray “Father” without flinching.','I can say no without guilt.','I stop auditioning for love.','I can hear his name without my body reacting.','I believe I was wanted.','I can receive love without trying to earn it.','I can be around him without losing myself.','I can trust a good man without waiting for him to leave.','I make decisions without needing his approval.'];
 const FATHER={Absent:['John 14:18','I will not leave you as orphans; I will come to you.'],Unpredictable:['Numbers 23:19','God is not human, that he should lie, not a human being, that he should change his mind.'],'Broke promises':['2 Timothy 2:13','If we are faithless, he remains faithful, for he cannot disown himself.'],Conditional:['Romans 5:8','But God demonstrates his own love for us in this: While we were still sinners, Christ died for us.'],'Harsh or critical':['Psalm 103:13','As a father has compassion on his children, so the LORD has compassion on those who fear him.'],Silent:['Jeremiah 33:3','Call to me and I will answer you and tell you great and unsearchable things you do not know.'],Distant:['Psalm 34:18','The LORD is close to the brokenhearted and saves those who are crushed in spirit.'],'Left us':['Hebrews 13:5','Never will I leave you; never will I forsake you.']};
 const L={'1.2':'When Peace Becomes a Performance','1.3':'The New Name They Put on Us','2.1':'The Other Girls','2.2':'The Father You Keep Trying to Earn','2.3':'Map Your Loop','3.2':'Forgiveness Without Access','3.3':'The Door, the Lock, the Key','3.4':'The Ringing','4.1':'When He Never Changes','4.2':'Show Me the Fruit','4.3':'Your Door Path','5.1':'Reparenting: Letting God Father You Now','5.2':'The Orphan Seat at the Table','5.3':'Ask With Your Whole Chest','6.1':'The Name He Calls You','6.2':'The Tenderness You Were Missing','6.3':'The Funeral You Never Got','7.1':'Breaking the Cycle','7.2':'Love After the Wound','7.3':'Your Restoration Blueprint'};
-const NEEDMAP={'Safety':['3.3','3.4'],'Peace':['3.4','4.1'],'Wholeness':['7.3','5.1'],'Belonging':['5.2','5.1'],'Being chosen':['2.1','6.1'],'Trust in God as Father':['5.1','5.3'],'Rest':['5.2','6.2'],'A voice':['5.3','1.2'],'Freedom from shame':['1.3','6.1'],'Stability':['7.3','3.3'],'Tenderness':['6.2'],'Worth':['2.2','6.1']};
+const NEEDMAP={'Safety':['3.3','3.4'],'Peace':['3.4','4.1'],'Wholeness':['7.3','5.1'],'Belonging':['5.2','5.1'],'Being chosen':['2.1','6.1'],'Trust in God as Father':['5.1','5.3'],'Rest':['5.2','6.2'],'A voice':['5.3','1.2'],'Freedom from shame':['1.3','6.1'],'Stability':['7.3','3.3'],'Tenderness':['6.2'],'Worth':['2.2','6.1'],'Acceptance':['2.1','6.1'],'Protection':['3.3','3.4'],'Hope':['4.2','7.3'],'Healing from grief':['6.3','4.1']};
 const REASONS=[['I’m still waiting for him to change',['4.1','4.2']],['I feel guilty holding boundaries',['3.2','3.3']],['Old reactions still take over',['3.4']],['I still feel I have to earn love',['2.2','2.3']],['It’s hard to trust God as Father',['5.1','5.3']],['Grief keeps coming back',['6.3','4.1']],['I keep repeating old patterns in relationships',['7.2','7.1']],['Shame still tells me who I am',['1.3','6.1']],['I’m still not sure which door is mine',['3.2','4.3']]];
 const GODQ=[['I find it hard to trust God fully.',-1,['5.1','5.3']],['I’m afraid God will let me down or break my heart.',-1,['5.1','3.4']],['I hold back from God so I can’t be disappointed.',-1,['5.3','5.2']],['I feel I have to earn God’s love.',-1,['2.2','5.1']],['I expect God to be distant or silent when I need Him.',-1,['5.2','4.1']],['I believe God is angry or disappointed with me.',-1,['6.1','6.2']],['I feel safe calling God “Father.”',1,['5.1']],['I believe God wants me.',1,['6.1','2.1']],['I can bring God my needs without shame.',1,['5.3','1.3']]];
 const ANS=['True for me','Sometimes','Not true for me'];
@@ -185,6 +188,7 @@ const gate=()=>{const B=S.before,A=S.after,i=S.step;
 const steps=()=>S.mode==='before'?BEFORE:AFTER;
 const $=id=>document.getElementById(id);
 const radio=(name,list,val)=>`<div class="opts">${list.map(([v,t,ex])=>`<label class="opt"><input type="radio" name="${name}" value="${v}" ${val===v?'checked':''}><span>${t}${ex?`<small class="ex">${ex}</small>`:''}</span></label>`).join('')}</div>`;
+const needCount=()=>{const n=S.before.needs.length+((S.before.needOther||'').trim()?1:0);return n>=3?'You’ve chosen 3. To pick a different one, tap one you chose to remove it.':`${n} of 3 chosen.`};
 const chips=(group,list,sel)=>`<div class="chips" data-group="${group}">${list.map(t=>`<button type="button" class="chip" aria-pressed="${sel.includes(t)}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 const label=(list,v)=>(list.find(x=>x[0]===v)||[,'—'])[1];
 
@@ -192,8 +196,8 @@ function statement(d,now){
   const B=S.before;
   return `<div class="statement"><h3>${now?'My healing statement, now':'My healing statement'}</h3>
   <p><b>Where I am:</b> ${esc(label(WANTS,now?S.after.want:B.want))}</p>
-  <p><b>What I need:</b></p><div class="tags">${(B.needs.length?B.needs:['Not named yet']).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
-  <p><b>Where I need it:</b> ${esc(B.areas.join(', ')||'Not named yet')}</p>
+  <p><b>What I need:</b></p><div class="tags">${((B.needs.length||B.needOther)?[...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])]:['Not named yet']).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+  <p><b>Where I need it:</b> ${esc([...B.areas,...((B.areaOther||'').trim()?[B.areaOther.trim()]:[])].join(', ')||'Not named yet')}</p>
   <p><b>I’ll know I’m healing when:</b> ${esc((now?S.after.healing:B.healing)||'…')}</p>
   ${B.godText?`<p><b>How I see God ${now?'(at the start)':'right now'}:</b> ${esc(B.godText.length>220?B.godText.slice(0,220)+'…':B.godText)}</p>`:''}
   ${B.father.length?`<p><b>My Father is not like my earthly father.</b> ${B.father.map(f=>`${esc(FATHER[f][0])}`).join(' · ')}</p>`:''}</div>`;
@@ -228,19 +232,25 @@ function render(){
       <p>So build what comes next around <b>what you need</b>, not around what you hope the relationship will become. What you picture for the relationship may never come to be. What you need can still be met, because God is a Father unlike any earthly one.</p>
       <label class="check"><input type="checkbox" id="ack" ${B.ack?'checked':''}><span>I understand. I’m building this around what I need.</span></label>`;
     if(i===3) h=`<h2>Name it</h2><p class="lead">Not “closure.” Name the real thing.</p>
-      <p class="q">What do you need most? <span class="hint">(choose up to 3)</span></p>${chips('needs',NEEDS,B.needs)}
-      <p class="q">Where do you need it?</p>${chips('areas',AREAS,B.areas)}
-      <p class="q">I’ll know I’m healing when…</p>${chips('healpick',HEAL,[])}<p class="hint">Tap one to add it, or write your own.</p>
-      <textarea id="healing" style="min-height:90px;margin-top:10px">${esc(B.healing)}</textarea>`;
+      <div class="note">These lists are starting points, not the whole picture. One size doesn’t fit all. If what you need isn’t listed, write it in. Your answer counts just as much.</div>
+      <p class="q">What do you need most?</p><p class="hint" style="margin:-4px 0 10px">Choose your <b>top 3 needs in total</b>. A write-in counts as one of your 3.</p>${chips('needs',NEEDS,B.needs)}
+      <input class="other" id="needOther" placeholder="Something else I need (optional)" value="${esc(B.needOther||'')}">
+      <p class="hint" id="needCount">${needCount()}</p>
+      <p class="q">Where do you need it?</p><p class="hint" style="margin:-4px 0 10px">Choose as many as apply.</p>${chips('areas',AREAS,B.areas)}
+      <input class="other" id="areaOther" placeholder="Somewhere else (optional)" value="${esc(B.areaOther||'')}">
+      <p class="q">I’ll know I’m healing when…</p><p class="hint" style="margin:-4px 0 10px">These are only examples. Tap one to start, then change it to fit you, or write your own from scratch.</p>${chips('healpick',HEAL,[])}
+      <textarea id="healing" style="min-height:90px;margin-top:10px" placeholder="Write your own, in your words.">${esc(B.healing)}</textarea>`;
     if(i===4) h=`<h2>You and God</h2>
       <div class="quote">For a long time, my thoughts about God were tied to my thoughts about my father. I didn’t want to trust God, because I didn’t want Him to let me down. I didn’t want Him to break my heart. I didn’t want Him to turn out to be just like my earthly father.<small>Kelly E. Smith</small></div>
-      <p class="lead">Be honest with yourself and honest before God. There are no wrong answers, only true ones. This step is required.</p>${godTable('before',true)}`;
+      <p class="lead">Be honest with yourself and honest before God. There are no wrong answers, only true ones. This step is required.</p>
+      <div class="note"><b>A note from Kelly:</b> If you’re like me, and you’re really honest with yourself, you’ll find that your thoughts toward God are, or have been, shaped by how you felt about your earthly father, or how you still feel about him. Good, bad, or ugly. Let that be true here.</div>${godTable('before',true)}`;
     if(i===5) h=`<h2>Your father and God</h2><p class="lead">For most of us, the only picture of “father” we had was our own, or the lack of one. That picture gets laid over God, for good, for bad, or somewhere in between.</p>
       <p class="q">What was hard about my earthly father?</p>${chips('father',Object.keys(FATHER),B.father)}
       <p class="q">What was good about him, if anything?</p>${chips('good',GOOD,B.good)}
       <div class="pairs">${B.father.map(f=>`<div class="pair"><b>${esc(f)}</b><span>“${esc(FATHER[f][1])}”<small>${esc(FATHER[f][0])} (NIV)</small></span></div>`).join('')}
       ${B.good.length?`<div class="pair"><b>Where he was good</b><span>“If you, then, though you are evil, know how to give good gifts to your children, how much more will your Father in heaven give good gifts to those who ask him!”<small>Matthew 7:11 (NIV)</small></span></div>`:''}</div>
       <p class="q">In your own words: how do you think about God right now? How do those thoughts connect to your relationship, or lack of one, with your earthly father?</p>
+      <div class="note"><b>Say it before you type it.</b> Speak your answer out loud first, to yourself and to God. Say what it really is, as best you can, however it comes out. There is power in voicing it. Then type it here.</div>
       <textarea id="godText" placeholder="Required. Be as honest as you can.">${esc(B.godText)}</textarea>
       <div class="quote">“If we are faithless, he remains faithful, for he cannot disown himself.”<small>2 Timothy 2:13 (NIV)</small></div>`;
     if(i===6) h=`<h2>Your healing statement</h2><p class="lead">Saved to your workbook. You’ll come back to this at the end of Module 7.</p>${statement()}
@@ -257,7 +267,7 @@ function render(){
     if(i===3) h=`<h2>What’s still holding you?</h2><p class="lead">Choose any that are true. Each one points you back to the lessons built for it.</p>
       <div class="opts">${REASONS.map(([t],k)=>`<label class="opt"><input type="checkbox" class="reason" value="${k}" ${A.reasons.includes(k)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
     if(i===4) h=`<h2>Your needs, revisited</h2><p class="lead">How much has each need been met?</p>
-      <div class="rate">${(B.needs.length?B.needs:['Peace']).map(n=>`<div class="row"><b>${esc(n)}</b><div class="seg" data-need="${esc(n)}">${['Not yet','Some','A lot'].map(r=>`<button type="button" class="chip" aria-pressed="${A.rate[n]===r}" data-v="${r}">${r}</button>`).join('')}</div></div>`).join('')}</div>`;
+      <div class="rate">${(()=>{const l=[...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])];return l.length?l:['Peace']})().map(n=>`<div class="row"><b>${esc(n)}</b><div class="seg" data-need="${esc(n)}">${['Not yet','Some','A lot'].map(r=>`<button type="button" class="chip" aria-pressed="${A.rate[n]===r}" data-v="${r}">${r}</button>`).join('')}</div></div>`).join('')}</div>`;
     if(i===5){const ids=[];GODQ.forEach(([q,,ls],k)=>{if(wound(k,A.god[k]))ls.forEach(x=>ids.push([x,'You and God: “'+q+'” ('+A.god[k]+')']))});A.reasons.forEach(k=>REASONS[k][1].forEach(x=>ids.push([x,REASONS[k][0]])));Object.entries(A.rate).forEach(([n,r])=>{if(r!=='A lot')(NEEDMAP[n]||[]).forEach(x=>ids.push([x,'Your need: '+n]))});
       const seen=new Map();ids.forEach(([x,why])=>{if(!seen.has(x))seen.set(x,why)});const list=[...seen].sort((a,b)=>parseFloat(a[0])-parseFloat(b[0]));
       h=`<h2>Your review path</h2><p class="lead">${list.length?'Based on your answers, go back to these lessons. Take them slowly.':'Nothing is pulling you back right now. Well done.'}</p>
@@ -293,12 +303,12 @@ document.addEventListener('change',e=>{const t=e.target,B=S.before,A=S.after;
   if(t.name==='stage')B.stage=t.value; if(t.name==='want')B.want=t.value; if(t.name==='awant'){A.want=t.value;render();}
   if(t.id==='ack')B.ack=t.checked; if(t.classList.contains('reason')){const k=+t.value;A.reasons=t.checked?[...A.reasons,k]:A.reasons.filter(x=>x!==k)}
   if(t.id==='agree')$('submitShare').disabled=!t.checked; save();});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='story')S.before.story=t.value;if(t.id==='healing')S.before.healing=t.value;if(t.id==='ahealing')S.after.healing=t.value;if(t.id==='godText')S.before.godText=t.value;save();});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='story')S.before.story=t.value;if(t.id==='healing')S.before.healing=t.value;if(t.id==='ahealing')S.after.healing=t.value;if(t.id==='godText')S.before.godText=t.value;if(t.id==='areaOther')S.before.areaOther=t.value;if(t.id==='needOther'){const B=S.before,v=t.value;if(v.trim()&&B.needs.length>=3){t.value='';$('needCount').textContent='You already have 3. Remove one above to write in your own.';$('needCount').style.color='#9a3b2f';return;}B.needOther=v;$('needCount').textContent=needCount();$('needCount').style.color='';}save();});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const B=S.before,A=S.after;
   const g=t.closest('.chips')?.dataset.group, seg=t.closest('.seg');
   if(g==='healpick'){B.healing=(B.healing?B.healing.trim()+' ':'')+t.dataset.v;render();return;}
   if(g){const arr=B[g],v=t.dataset.v,on=arr.includes(v);
-    if(!on&&g==='needs'&&arr.length>=3)return;
+    if(!on&&g==='needs'&&arr.length+((B.needOther||'').trim()?1:0)>=3){$('needCount').textContent='You can choose 3 needs in total. Tap one you chose to remove it, then pick this one.';$('needCount').style.color='#9a3b2f';return;}
     B[g]=on?arr.filter(x=>x!==v):[...arr,v];render();return;}
   if(seg&&seg.dataset.god!==undefined){S[S.mode].god[seg.dataset.god]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
   if(seg&&seg.dataset.src!==undefined){B.godSrc[seg.dataset.src]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
