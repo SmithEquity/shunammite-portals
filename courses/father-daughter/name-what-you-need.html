@@ -68,6 +68,20 @@ main{padding:22px max(5vw,16px) 48px}
 .why summary::before{content:"+";color:var(--gold);font-size:20px;font-weight:700;width:14px}
 .why[open] summary::before{content:"–"}
 .why p,.why li{font-size:15px}
+.tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.tn{border-collapse:collapse;width:100%;font-size:15px;min-width:34em}
+.tn th,.tn td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tn thead th{background:var(--panel);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tn tbody th{font-weight:600;width:36%}
+.tn td{width:32%}
+.tn tr:last-child>*{border-bottom:0}
+@media(max-width:560px){.tn{min-width:0}.tn thead{display:none}.tn tr{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;border-bottom:1px solid var(--line);padding:10px 12px}.tn tr:last-child{border-bottom:0}.tn tbody th,.tn td{border:0;padding:0;width:auto}.tn tbody th{grid-column:1/-1;margin-bottom:6px}.tn td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.tn td+td{border-left:2px solid var(--gold);padding-left:10px}}
+.offers{display:grid;gap:12px}
+.offer{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.offer.primary{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.offer small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.offer h3{font-size:22px;margin:4px 0 6px}
+.offer .btn{margin-top:6px}
 .ex{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.45}
 .steplabel{font-size:14px;color:var(--muted);text-align:center;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
@@ -159,9 +173,10 @@ dialog h3{font-size:22px;margin-bottom:8px}
 <script>
 {
 const KEY='fdc-name-what-you-need';
-const blankState=()=>({mode:'before',step:0,before:{stage:'',want:'',story:'',ack:false,needs:[],areas:[],healing:'',father:[],good:[],god:{},godSrc:{},godText:'',shared:false},after:{want:'',god:{},reasons:[],rate:{},healing:'',shared:false}});
+const blankState=()=>({mode:'before',step:0,before:{stage:'',want:'',story:'',ack:false,needs:[],areas:[],healing:'',father:[],good:[],god:{},godSrc:{},godText:'',shared:false},after:{want:'',god:{},godText:'',reasons:[],rate:{},healing:'',revisited:[],shared:false},checkins:[],cmp:-1});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY+'-v2'))||blankState()}catch(e){S=blankState()}
+{const d=blankState();S.after=Object.assign(d.after,S.after);if(!S.checkins)S.checkins=[];if(S.cmp==null)S.cmp=-1;}
 const save=()=>{try{localStorage.setItem(KEY+'-v2',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -182,7 +197,7 @@ const wound=(k,a)=>a&&(GODQ[k][1]<0?a!=='Not true for me':a!=='True for me');
 const STORYP={start:'What happened between you and your father, in your own words? Where does it stand today?',middle:'What has changed so far, and what hasn’t? Where does it stand today?',fixed:'What was fixed? What can’t be restored? Where do things stand today?'};
 
 const BEFORE=['Where you are','Your side','The truth first','Name it','You and God','Your father and God','Your statement'];
-const AFTER=['Where you started','Where you are now','You and God, now','What’s still holding you','Your needs, revisited','Your review path','Your statement now'];
+const AFTER=['Where you started','Where you are now','You and God, now','What’s still holding you','Your needs, revisited','Then and now','Lessons to revisit','Your statement now'];
 const godTable=(part,src)=>`<div class="opts">${GODQ.map(([q],k)=>{const a=S[part].god[k];return `<div class="opt" style="display:block;cursor:default"><b>${esc(q)}</b>
   ${part==='after'&&S.before.god[k]?`<small class="hint" style="display:block">At the start: ${esc(S.before.god[k])}</small>`:''}
   <div class="seg" data-god="${k}" style="margin-top:8px">${ANS.map(r=>`<button type="button" class="chip" aria-pressed="${a===r}" data-v="${r}">${r}</button>`).join('')}</div>
@@ -190,7 +205,7 @@ const godTable=(part,src)=>`<div class="opts">${GODQ.map(([q],k)=>{const a=S[par
 const gate=()=>{const B=S.before,A=S.after,i=S.step;
   if(S.mode==='before'&&i===4)return GODQ.every((_,k)=>B.god[k])?'':'Answer every statement to continue.';
   if(S.mode==='before'&&i===5)return (B.godText||'').trim().length>=20?'':'This one isn’t optional. Write a few honest sentences to continue.';
-  if(S.mode==='after'&&i===2)return GODQ.every((_,k)=>A.god[k])?'':'Answer every statement to continue.';
+  if(S.mode==='after'&&i===2)return !GODQ.every((_,k)=>A.god[k])?'Answer every statement to continue.':(A.godText||'').trim().length>=20?'':'This one isn’t optional. Write a few honest sentences to continue.';
   return '';};
 const steps=()=>S.mode==='before'?BEFORE:AFTER;
 const $=id=>document.getElementById(id);
@@ -199,6 +214,15 @@ const needCount=()=>{const n=S.before.needs.length+((S.before.needOther||'').tri
 const chips=(group,list,sel)=>`<div class="chips" data-group="${group}">${list.map(t=>`<button type="button" class="chip" aria-pressed="${sel.includes(t)}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 const label=(list,v)=>(list.find(x=>x[0]===v)||[,'—'])[1];
 
+const allNeeds=()=>{const B=S.before;return [...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])]};
+const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+const thenSrc=()=>{if(S.cmp>=0&&S.checkins[S.cmp]){const c=S.checkins[S.cmp];return {name:'Check-in '+(S.cmp+1)+' · '+fmtDate(c.date),want:c.want,god:c.god,godText:c.godText,healing:c.healing,rate:c.rate}}const B=S.before;return {name:'When you started',want:B.want,god:B.god,godText:B.godText,healing:B.healing,rate:null}};
+const unmet=()=>{const A=S.after;return GODQ.filter((_,k)=>wound(k,A.god[k])).length+Object.values(A.rate).filter(v=>v==='Not yet').length*2+A.reasons.length};
+const offers=()=>{const reset=unmet()>=7;
+  const R=`<div class="offer${reset?' primary':''}"><small>${reset?'A next step that may fit where you are':'Also an option'}</small><h3>The Identity Reset Experience</h3><p>A guided experience for interrupting old identity agreements and beginning to choose from truth instead of from the wound.</p><button class="btn${reset?' primary':''}">Learn about the Identity Reset</button></div>`;
+  const P=`<div class="offer${reset?'':' primary'}"><small>${reset?'Also an option':'A next step that may fit where you are'}</small><h3>The 90-Day Becoming Whole Pathway</h3><p>A structured 90-day process to rebuild identity, heal internal disruption, and live out new patterns, with support along the way.</p><button class="btn${reset?'':' primary'}">Learn about the 90-Day Pathway</button></div>`;
+  return `<div class="share"><h3>Where you could go from here</h3><p class="hint" style="margin:0 0 12px">This is a suggestion based on your answers, not a verdict about you. Both are open to you, and so is simply resting here for a while.</p><div class="offers">${reset?R+P:P+R}</div></div>`};
+const checkinBox=()=>`<div class="share"><h3>Revisited some lessons?</h3><p>After you go back to a lesson, you can update your finishing answers. Your earlier answers are kept as a dated check-in, so you can always see your whole journey.</p>${S.checkins.length?`<p class="hint">Saved check-ins: ${S.checkins.map((c,k)=>'Check-in '+(k+1)+' ('+fmtDate(c.date)+')').join(', ')}</p>`:''}<button class="btn" id="newCheckin">Update my finishing answers</button></div>`;
 function statement(d,now){
   const B=S.before;
   return `<div class="statement"><h3>${now?'My healing statement, now':'My healing statement'}</h3>
@@ -206,6 +230,7 @@ function statement(d,now){
   <p><b>What I need:</b></p><div class="tags">${((B.needs.length||B.needOther)?[...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])]:['Not named yet']).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
   <p><b>Where I need it:</b> ${esc([...B.areas,...((B.areaOther||'').trim()?[B.areaOther.trim()]:[])].join(', ')||'Not named yet')}</p>
   <p><b>I’ll know I’m healing when:</b> ${esc((now?S.after.healing:B.healing)||'…')}</p>
+  ${now&&S.after.godText?`<p><b>How I see God now:</b> ${esc(S.after.godText.length>220?S.after.godText.slice(0,220)+'…':S.after.godText)}</p>`:''}
   ${B.godText?`<p><b>How I see God ${now?'(at the start)':'right now'}:</b> ${esc(B.godText.length>220?B.godText.slice(0,220)+'…':B.godText)}</p>`:''}
   ${B.father.length?`<p><b>My Father is not like my earthly father.</b> ${B.father.map(f=>`${esc(FATHER[f][0])}`).join(' · ')}</p>`:''}</div>`;
 }
@@ -274,25 +299,38 @@ function render(){
   }else{
     const has=B.want||B.needs.length;
     if(i===0) h=`<h2>Where you started</h2><p class="lead">This is what you wrote at the beginning of the course.</p>
-      ${has?statement():`<p>No starting point is saved yet.</p><button class="btn" id="loadSample">Load a sample starting point</button><p class="hint">Sample answers, for this prototype only.</p>`}`;
+      ${has?`<p class="hint">Filled in automatically from your workbook. Nothing to upload.</p>`+statement():`<div class="note"><b>We couldn’t find your starting answers.</b> This can happen if you started on a different device. You can fill them in now, as best you remember them, and then come back here.</div><button class="btn primary" id="goStart">Fill in my starting answers</button>
+      <p class="hint" style="margin-top:18px">Prototype only, for reviewing:</p><button class="btn" id="loadSample">Load a sample starting point</button>`}
+      ${S.checkins.length?`<p class="hint" style="margin-top:14px">You’re on check-in ${S.checkins.length+1}. Your earlier finishing answers are saved and shown in “Then and now.”</p>`:''}`;
     if(i===1) h=`<h2>Where are you now?</h2><p class="lead">Now that you’ve gone through the course, where are you with wanting to fix the relationship?</p>${radio('awant',WANTS,A.want)}
-      ${A.want?`<div class="compare"><div><small>When you started</small>${esc(label(WANTS,B.want))}</div><div><small>Now</small>${esc(label(WANTS,A.want))}</div></div><p class="hint">${A.want===B.want?'You’re in the same place. That’s not failure. The next step helps you see why.':'You’ve moved. Notice that, and keep going.'}</p>`:''}`;
-    if(i===2){const moved=GODQ.filter((_,k)=>B.god[k]&&A.god[k]&&wound(k,B.god[k])&&!wound(k,A.god[k])).length;
-      h=`<h2>You and God, now</h2><p class="lead">Same statements as the beginning. Answer for where you are today, honestly.</p>${godTable('after',false)}
-      ${GODQ.every((_,k)=>A.god[k])?`<p class="status">${moved?`${moved} of these moved toward trust since you started.`:'These haven’t moved much yet. That’s worth noticing, not hiding. Your review path will point you back to the lessons for them.'}</p>`:''}`;}
+      ${A.want?`<div class="compare"><div><small>When you started</small>${esc(label(WANTS,B.want))}</div><div><small>Now</small>${esc(label(WANTS,A.want))}</div></div><p class="hint">Notice what’s different and what’s the same. Both are part of your story.</p>`:''}`;
+    if(i===2){      h=`<h2>You and God, now</h2><p class="lead">Same statements as the beginning. Answer for where you are today, honestly.</p>${godTable('after',false)}
+      <p class="q">In your own words: how do you see God today? How does that connect to your father, or the lack of one?</p>
+      <div class="note"><b>Say it before you type it.</b> Speak it out loud first, to yourself and to God. Then type it here.</div>
+      <textarea id="agodText" placeholder="Required. Be as honest as you can.">${esc(A.godText)}</textarea>`;}
     if(i===3) h=`<h2>What’s still holding you?</h2><p class="lead">Choose any that are true. Each one points you back to the lessons built for it.</p>
       <div class="opts">${REASONS.map(([t],k)=>`<label class="opt"><input type="checkbox" class="reason" value="${k}" ${A.reasons.includes(k)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
     if(i===4) h=`<h2>Your needs, revisited</h2><p class="lead">How much has each need been met?</p>
-      <div class="rate">${(()=>{const l=[...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])];return l.length?l:['Peace']})().map(n=>`<div class="row"><b>${esc(n)}</b><div class="seg" data-need="${esc(n)}">${['Not yet','Some','A lot'].map(r=>`<button type="button" class="chip" aria-pressed="${A.rate[n]===r}" data-v="${r}">${r}</button>`).join('')}</div></div>`).join('')}</div>`;
-    if(i===5){const ids=[];GODQ.forEach(([q,,ls],k)=>{if(wound(k,A.god[k]))ls.forEach(x=>ids.push([x,'You and God: “'+q+'” ('+A.god[k]+')']))});A.reasons.forEach(k=>REASONS[k][1].forEach(x=>ids.push([x,REASONS[k][0]])));Object.entries(A.rate).forEach(([n,r])=>{if(r!=='A lot')(NEEDMAP[n]||[]).forEach(x=>ids.push([x,'Your need: '+n]))});
+      <div class="rate">${(()=>{const l=[...B.needs,...((B.needOther||'').trim()?[B.needOther.trim()]:[])];return l.length?l:['Peace']})().map(n=>`<div class="row"><b>${esc(n)}</b><div class="seg" data-need="${esc(n)}">${['Not yet','Some','A lot'].map(r=>`<button type="button" class="chip" aria-pressed="${A.rate[n]===r}" data-v="${r}">${r}</button>`).join('')}</div></div>`).join('')}</div>
+      <p class="q">Now, I’ll know I’m healing when…</p><p class="hint" style="margin:-4px 0 10px">At the start you wrote: “${esc(B.healing||'…')}” Keep it, change it, or write something new.</p>
+      <textarea id="ahealing" style="min-height:90px">${esc(A.healing||B.healing)}</textarea>`;
+    if(i===5){const T=thenSrc(),row=(lbl,a,b)=>`<tr><th scope="row">${lbl}</th><td data-l="${esc(T.name)}">${a}</td><td data-l="Today">${b}</td></tr>`;
+      h=`<h2>Then and now</h2><p class="lead">Side by side. No scores and no grades. Notice what’s different and what’s the same. Both are part of your story.</p>
+      ${S.checkins.length?`<p class="hint">Compare today with:</p><div class="chips" data-cmp="1">${[-1,...S.checkins.map((_,k)=>k)].map(k=>`<button type="button" class="chip" aria-pressed="${S.cmp===k}" data-k="${k}">${k<0?'When you started':'Check-in '+(k+1)}</button>`).join('')}</div>`:''}
+      <div class="tablewrap"><table class="tn"><thead><tr><th></th><th>${esc(T.name)}</th><th>Today</th></tr></thead><tbody>
+      ${row('Where I am with him',esc(label(WANTS,T.want)),esc(label(WANTS,A.want)))}
+      ${allNeeds().map(n=>{const m={'Not yet':'Not met yet','Some':'Partly met','A lot':'Mostly met'};return row('Need: '+esc(n),T.rate?esc(m[T.rate[n]]||'—'):'Named as a need',esc(m[A.rate[n]]||'—'))}).join('')}
+      ${row('I’ll know I’m healing when',esc(T.healing||'—'),esc(A.healing||B.healing||'—'))}
+      ${GODQ.map(([q],k)=>row(esc(q),esc(T.god[k]||'—'),esc(A.god[k]||'—'))).join('')}
+      ${row('How I see God, in my words',esc(T.godText||'—'),esc(A.godText||'—'))}
+      </tbody></table></div>`;}
+    if(i===6){const ids=[];GODQ.forEach(([q,,ls],k)=>{if(wound(k,A.god[k]))ls.forEach(x=>ids.push([x,'You and God: “'+q+'” ('+A.god[k]+')']))});A.reasons.forEach(k=>REASONS[k][1].forEach(x=>ids.push([x,REASONS[k][0]])));Object.entries(A.rate).forEach(([n,r])=>{if(r!=='A lot')(NEEDMAP[n]||[]).forEach(x=>ids.push([x,'Your need: '+n]))});
       const seen=new Map();ids.forEach(([x,why])=>{if(!seen.has(x))seen.set(x,why)});const list=[...seen].sort((a,b)=>parseFloat(a[0])-parseFloat(b[0]));
-      h=`<h2>Your review path</h2><p class="lead">${list.length?'Based on your answers, go back to these lessons. Take them slowly.':'Nothing is pulling you back right now. Well done.'}</p>
-      <div class="path">${list.map(([x,why])=>`<div class="lesson"><span><b>Lesson ${x}: ${esc(L[x])}</b><small>Because: ${esc(why)}</small></span><button class="btn" data-go="${x}">Revisit</button></div>`).join('')}</div>
-      <p class="status" id="went"></p>`;}
-    if(i===6) h=`<h2>Your healing statement, now</h2>
-      <div class="note"><b>Where this came from.</b> This statement brings together what you named at the start of the course and what you answered today. It shows where you are right now, not where you have to stay. Healing keeps moving, and so can this.</div><p class="q">Now, I’ll know I’m healing when…</p><textarea id="ahealing" style="min-height:90px">${esc(A.healing||B.healing)}</textarea>
-      ${statement(null,true)}${share('after')}
-      <div class="share"><h3>Ready for the next step?</h3><p>The 90-Day Becoming Whole Pathway is a structured process to keep building from here.</p></div>`;
+      h=`<h2>Lessons you may want to revisit</h2><p class="lead">${list.length?'Based on your answers, you may want to go back to these lessons and take them slowly. This is an invitation, not an assignment. You can move on whenever you’re ready.':'Nothing in your answers points back to a particular lesson right now. You can still revisit any lesson, any time.'}</p>
+      <div class="path">${list.map(([x,why])=>`<div class="lesson"><span><b>Lesson ${x}: ${esc(L[x])}</b><small>Because: ${esc(why)}</small></span><button class="btn" data-go="${x}">${A.revisited.includes(x)?'Revisited ✓':'Revisit'}</button></div>`).join('')}</div>
+      <p class="status" id="went"></p>${A.revisited.length?checkinBox():''}`;}
+    if(i===7) h=`<h2>Your healing statement, now</h2>
+      <div class="note"><b>Where this came from.</b> This statement brings together what you named at the start of the course and what you answered today. It shows where you are right now, not where you have to stay. Healing keeps moving, and so can this.</div>${statement(null,true)}${share('after')}${checkinBox()}${offers()}`;
   }
   c.innerHTML=h;
   $('back').disabled=i===0;$('next').textContent=i===st.length-1?'Save to workbook':'Continue';
@@ -320,7 +358,7 @@ document.addEventListener('change',e=>{const t=e.target,B=S.before,A=S.after;
   if(t.name==='stage')B.stage=t.value; if(t.name==='want')B.want=t.value; if(t.name==='awant'){A.want=t.value;render();}
   if(t.id==='ack')B.ack=t.checked; if(t.classList.contains('reason')){const k=+t.value;A.reasons=t.checked?[...A.reasons,k]:A.reasons.filter(x=>x!==k)}
   if(t.id==='agree')$('submitShare').disabled=!t.checked; save();});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='story')S.before.story=t.value;if(t.id==='healing')S.before.healing=t.value;if(t.id==='ahealing')S.after.healing=t.value;if(t.id==='godText')S.before.godText=t.value;if(t.id==='areaOther')S.before.areaOther=t.value;if(t.id==='needOther'){const B=S.before,v=t.value;if(v.trim()&&B.needs.length>=3){t.value='';$('needCount').textContent='You already have 3. Remove one above to write in your own.';$('needCount').style.color='#9a3b2f';return;}B.needOther=v;$('needCount').textContent=needCount();$('needCount').style.color='';}save();});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='story')S.before.story=t.value;if(t.id==='healing')S.before.healing=t.value;if(t.id==='ahealing')S.after.healing=t.value;if(t.id==='agodText')S.after.godText=t.value;if(t.id==='godText')S.before.godText=t.value;if(t.id==='areaOther')S.before.areaOther=t.value;if(t.id==='needOther'){const B=S.before,v=t.value;if(v.trim()&&B.needs.length>=3){t.value='';$('needCount').textContent='You already have 3. Remove one above to write in your own.';$('needCount').style.color='#9a3b2f';return;}B.needOther=v;$('needCount').textContent=needCount();$('needCount').style.color='';}save();});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const B=S.before,A=S.after;
   const g=t.closest('.chips')?.dataset.group, seg=t.closest('.seg');
   if(g==='healpick'){B.healing=(B.healing?B.healing.trim()+' ':'')+t.dataset.v;render();return;}
@@ -330,6 +368,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(seg&&seg.dataset.god!==undefined){S[S.mode].god[seg.dataset.god]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
   if(seg&&seg.dataset.src!==undefined){B.godSrc[seg.dataset.src]=t.dataset.v;const y=scrollY;render();scrollTo({top:y});return;}
   if(seg){A.rate[seg.dataset.need]=t.dataset.v;render();return;}
+  if(t.closest('[data-cmp]')){S.cmp=+t.dataset.k;render();return;}
+  if(t.id==='goStart'){S.mode='before';S.step=0;render();scrollTo({top:0});return;}
+  if(t.id==='newCheckin'){const snap=JSON.parse(JSON.stringify(A));snap.date=Date.now();S.checkins.push(snap);S.cmp=S.checkins.length-1;S.after=Object.assign(JSON.parse(JSON.stringify(A)),{revisited:[],shared:false});S.step=1;render();scrollTo({top:0});$('steplabel').textContent='Check-in '+(S.checkins.length+1)+' started. Your earlier answers are saved. Update what has changed.';return;}
   if(t.id==='tab-before'||t.id==='tab-after'){S.mode=t.id==='tab-before'?'before':'after';S.step=0;render();return;}
   if(t.id==='back'&&S.step>0){S.step--;render();scrollTo({top:0});return;}
   if(t.id==='next'){const msg=gate();if(msg){$('steplabel').textContent=msg;$('steplabel').style.color='#9a3b2f';scrollTo({top:0});return;}$('steplabel').style.color='';if(S.step<steps().length-1){S.step++;render();scrollTo({top:0});}else{$('steplabel').textContent='Saved to your workbook.';}return;}
@@ -340,7 +381,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.id==='submitShare'){$('confirm').showModal();return;}
   if(t.id==='cancelShare'){$('confirm').close();render();return;}
   if(t.id==='confirmShare'){S[S.mode].shared=true;$('confirm').close();render();return;}
-  if(t.dataset.go){$('went').textContent=`In the course, this opens Lesson ${t.dataset.go}: ${L[t.dataset.go]}.`;return;}
+  if(t.dataset.go){const x=t.dataset.go;if(!A.revisited.includes(x))A.revisited.push(x);render();$('went').textContent=`In the course, this opens Lesson ${x}: ${L[x]}. Prototype: marked as revisited.`;return;}
 });
 render();
 }
