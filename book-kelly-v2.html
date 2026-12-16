@@ -713,17 +713,17 @@
     </div>
 
     <div class="cat-card link-card" onclick="window.open('https://smithequity.github.io/shunammite-portals/becoming-whole-90day.html','_blank')">
-      <div class="cat-link-label">View &amp; Enroll</div>
+      <div class="cat-link-label">Opening Soon</div>
       <div class="cat-icon">🌿</div>
-      <div class="cat-name">Becoming Whole 90-Day Pathway</div>
-      <div class="cat-desc">Review the structured 90-day transformation program and enroll directly.</div>
+      <div class="cat-name">The 90-Day Becoming Whole Pathway</div>
+      <div class="cat-desc">A structured 90-day transformation process. Enrollment opens soon.</div>
     </div>
 
     <div class="cat-card link-card" onclick="window.open('https://smithequity.github.io/shunammite-portals/identity-audit-funnel-v3.html','_blank')">
       <div class="cat-link-label">Free Resource</div>
       <div class="cat-icon">✦</div>
       <div class="cat-name">Take the Identity Audit</div>
-      <div class="cat-desc">Not sure where to start? Take the free diagnostic and let the results guide your next step.</div>
+      <div class="cat-desc">Not sure where to start? Take the free self-review and let what you notice guide your next step.</div>
     </div>
 
     <div class="cat-card link-card" onclick="window.open('https://shunammiteenterprises.com/the-shunammite-framework','_blank')">
@@ -828,16 +828,23 @@
       </div>
 
       <div class="cw-box"><input type="checkbox" id="cw-book" onchange="cwToggle('cw-book','bk-submit-btn')"><label for="cw-book">By submitting this inquiry, I confirm I have read and agree to the Shunammite Enterprises, LLC <a href="https://shunammiteenterprises.com/privacy-policy" target="_blank">Privacy Policy</a>. I consent to receive communications from Shunammite Enterprises, LLC and Kelly E. Smith regarding my inquiry and related services.</label></div>
-      <button class="btn-submit cw-gated" id="bk-submit-btn" onclick="submitForm()" disabled>Submit My Inquiry →</button>
-      <div class="form-note">Kelly's team personally reviews every inquiry.<br>Response within 2 business days · Your information is never shared or sold.</div>
+      <button class="btn-submit cw-gated" id="bk-submit-btn" onclick="submitForm()" disabled>Continue to Email →</button>
+      <div class="form-note">Your email app will open with your inquiry filled in. Press Send there to reach Kelly.<br>Response within 2 business days · Your information is never shared or sold.</div>
     </div>
 
     <!-- Confirmation -->
-    <div class="confirmation" id="confirmation">
+    <div class="confirmation" id="confirmation" tabindex="-1">
       <div class="confirm-icon">Grace</div>
-      <div class="confirm-badge" id="confirm-badge">Inquiry Received</div>
-      <h3 id="confirm-headline">Thank you — Kelly will be in touch.</h3>
-      <p id="confirm-body">Your inquiry has been received and will be reviewed personally by Kelly's team. You will hear back within 2 business days.</p>
+      <div class="confirm-badge" id="confirm-badge">One More Step</div>
+      <h3 id="confirm-headline">One more step: press Send.</h3>
+      <p id="confirm-body">Your inquiry should now be open in your email app. Kelly receives it once you press Send there.</p>
+      <p style="margin-top:20px;"><strong>Email didn't open?</strong> Copy your inquiry below and email it to <a href="mailto:information@shunammiteenterprises.com">information@shunammiteenterprises.com</a>.</p>
+      <div class="field-group" style="text-align:left;margin-top:20px;">
+        <label for="confirm-copy">Your inquiry</label>
+        <textarea id="confirm-copy" rows="10" readonly></textarea>
+      </div>
+      <button type="button" class="btn-submit" onclick="copyInquiry(this)">Copy My Inquiry</button>
+      <p style="margin-top:16px;"><a href="#" onclick="editInquiry();return false;">Go back and edit</a></p>
     </div>
   </div>
 </section>
@@ -931,65 +938,59 @@ function pickRadio(el, groupId) {
   selectedFormat = el.querySelector('input').value;
 }
 
-function submitForm() {
-  const first   = document.getElementById('f-first').value.trim();
-  const email   = document.getElementById('f-email').value.trim();
-  const message = document.getElementById('f-message').value.trim();
+/* Inquiries go by email until the GrowthHub form is connected. No keys belong in this file. */
+const INQUIRY_EMAIL = 'information@shunammiteenterprises.com';
 
-  if (!first || !email || !message) {
-    alert('Please complete the required fields: First Name, Email, and your message to Kelly.');
+function submitForm() {
+  const val = id => document.getElementById(id).value.trim();
+  const first = val('f-first'), last = val('f-last'), email = val('f-email'), message = val('f-message');
+
+  if (!first || !last || !email || !message) {
+    alert('Please complete the required fields: First Name, Last Name, Email, and your message to Kelly.');
+    return;
+  }
+  if (!document.getElementById('f-email').checkValidity()) {
+    alert('Please check your email address so Kelly can reply to you.');
     return;
   }
 
-  // Personalise confirmation
-  document.getElementById('confirm-headline').textContent = first + ', your inquiry is in. Kelly will be in touch.';
-  document.getElementById('confirm-badge').textContent    = 'Inquiry: ' + selectedCat;
+  const showDetails = showEventDate.includes(selectedCat);
+  const lines = [
+    ['Inquiry type', selectedCat],
+    ['Name', first + ' ' + last],
+    ['Email', email],
+    ['Phone', val('f-phone')],
+    ['Organization', val('f-org')],
+    ['Event date', showDetails ? val('f-date') : ''],
+    ['Audience size', showDetails ? val('f-audience') : ''],
+    ['Preferred format', showFormat.includes(selectedCat) ? selectedFormat : ''],
+    ['Found Kelly through', val('f-source')]
+  ].filter(l => l[1]).map(l => l[0] + ': ' + l[1]);
+  const body = lines.join('\n') + '\n\n' + message;
+  const subject = 'Book Kelly inquiry: ' + selectedCat + ' (' + first + ' ' + last + ')';
 
-  const confirmMessages = {
-    'Identity Audit Session':        `Thank you, ${first}. Kelly reviews every Identity Audit Session request personally and will respond within 2 business days to discuss what surfaced and what a session together would look like.`,
-    'Becoming Whole 90-Day Pathway': `Thank you, ${first}. Your inquiry about the Becoming Whole 90-Day Pathway has been received. Kelly's team will be in touch within 2 business days with next steps for enrollment.`,
-    'Speaking Engagement':           `Thank you, ${first}. Kelly's team has received your speaking inquiry and will respond within 2 business days. Please check your inbox — including your promotions folder — for confirmation.`,
-  };
-  document.getElementById('confirm-body').textContent =
-    confirmMessages[selectedCat] ||
-    `Thank you, ${first}. Your inquiry has been received and will be reviewed personally by Kelly's team. You will hear back within 2 business days.`;
-
+  document.getElementById('confirm-headline').textContent = first + ', one more step: press Send.';
+  document.getElementById('confirm-copy').value = subject + '\n\n' + body;
   document.getElementById('form-body').style.display = 'none';
-  document.getElementById('confirmation').classList.add('visible');
+  const panel = document.getElementById('confirmation');
+  panel.classList.add('visible');
+  panel.focus();
 
-  /* ── GH365 WEBHOOK INTEGRATION ───────────────────────────────────────── */
-  fetch('https://services.leadconnectorhq.com/hooks/v1/pit-aba0eba8-e127-4cba-87bf-6641417b24e2', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contact: {
-        firstName:   first,
-        lastName:    document.getElementById('f-last').value.trim(),
-        email:       email,
-        phone:       document.getElementById('f-phone').value.trim(),
-        companyName: document.getElementById('f-org').value.trim()
-      },
-      tags: [
-        'book-kelly-inquiry',
-        'category-' + selectedCat.toLowerCase().replace(/[\s\/]+/g,'-')
-      ],
-      customFields: {
-        consent_given: 'Yes',
-        consent_timestamp: new Date().toISOString(),
-        consent_version: 'Version C — Booking / Speaking Inquiry',
-        booking_category:  selectedCat,
-        event_date:        document.getElementById('f-date').value.trim(),
-        audience_size:     document.getElementById('f-audience').value,
-        preferred_format:  selectedFormat,
-        inquiry_message:   message,
-        inquiry_source:    document.getElementById('f-source').value
-      },
-      pipeline: 'Book Kelly Inquiries',
-      stage:    'Inquiry Received'
-    })
-  }).catch(err => console.warn('Webhook error:', err));
-  /* ─────────────────────────────────────────────────────────────────────── */
-  console.log('INQUIRY SUBMITTED — Category:', selectedCat, '| Name:', first, '| Email:', email);
+  window.location.href = 'mailto:' + INQUIRY_EMAIL + '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+}
+
+function copyInquiry(btn) {
+  const box = document.getElementById('confirm-copy');
+  box.select();
+  const done = () => { btn.textContent = 'Copied'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(done, () => { if (document.execCommand('copy')) done(); });
+  else if (document.execCommand('copy')) done();
+}
+
+function editInquiry() {
+  document.getElementById('confirmation').classList.remove('visible');
+  document.getElementById('form-body').style.display = '';
 }
 
 function cwToggle(cbId, btnId) {
