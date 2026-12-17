@@ -204,14 +204,8 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
       <!-- STEP 1 — Lead Capture -->
       <div class="step active" id="step-1">
         <div class="step-eyebrow">Before We Begin</div>
-        <h2>Where Should We Send Your Breakthrough Message?</h2>
-        <p class="step-intro">Your personalized barrier diagnosis and breakthrough message will be emailed to you. No spam — just the truth you need to hear.</p>
-        <div class="field-group"><label>First Name *</label><input type="text" id="f-fname" placeholder="Your first name" autocomplete="given-name"></div>
-        <div class="field-group"><label>Last Name</label><input type="text" id="f-lname" placeholder="Your last name" autocomplete="family-name"></div>
-        <div class="field-group"><label>Email Address *</label><input type="email" id="f-email" placeholder="your@email.com" autocomplete="email"></div>
-        <div class="field-group"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="(555) 000-0000" autocomplete="tel"></div>
+<h2>Use This Tool on Your Own</h2><p class="step-intro" role="status"><strong>Temporary notice: Responses aren’t being saved or sent.</strong> You can still see your results here. No contact details are needed.</p>
         <div class="step-nav"><span></span><button type="button" class="btn-next" onclick="goNext(1)">Begin the Diagnostic →</button></div>
-        <p class="consent-text">Your information is safe with us. By continuing, you consent to receive encouragement, resources, and follow-up from Kelly E. Smith and Shunammite Enterprises LLC via email and text. We will never sell or share your data, and you can opt out anytime — no hard feelings. <a href="https://www.shunammiteenterprises.com/privacy-policy" target="_blank" rel="noopener">View our Privacy Policy</a></p>
       </div>
 
       <!-- STEP 2 — Q1–2 -->
@@ -360,7 +354,7 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
         </div>
 
         <div class="confirm-banner">
-          <p>✓ <strong>Your breakthrough message has been sent.</strong> Kelly's team will follow up with your personalized next step within 2 business days.</p>
+<p>Your results are shown here. Nothing was submitted or emailed.</p>
         </div>
 
         <p class="result-description" id="r-description">—</p>
@@ -403,10 +397,8 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
 </footer>
 
 <script>
-const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/v1/pit-22a976c3-80c4-4caa-b1e8-18bff007fe42';
 const TOTAL_STEPS = 6;
 
-const lead = { firstName:'', lastName:'', email:'', phone:'' };
 const answers = {};
 
 const BARRIERS = {
@@ -480,14 +472,6 @@ const STEP_QUESTIONS = {2:['q1','q2'],3:['q3','q4'],4:['q5','q6'],5:['q7']};
 
 function goNext(from) {
   if (from === 1) {
-    const fn = document.getElementById('f-fname').value.trim();
-    const em = document.getElementById('f-email').value.trim();
-    if (!fn || !em) { alert('Please enter your first name and email to continue.'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { alert('Please enter a valid email address.'); return; }
-    lead.firstName = fn;
-    lead.lastName  = document.getElementById('f-lname').value.trim();
-    lead.email     = em;
-    lead.phone     = document.getElementById('f-phone').value.trim();
     showStep(2); return;
   }
   const qs = STEP_QUESTIONS[from] || [];
@@ -519,19 +503,6 @@ function showResults() {
 
   showStep('step-results');
 
-  fetch(WEBHOOK, {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({
-      contact:{ firstName:lead.firstName, lastName:lead.lastName, email:lead.email, phone:lead.phone },
-      tags:['breakthrough-barrier-complete','barrier-'+top.toLowerCase()],
-      customFields:{
-        breakthrough_barrier:       b.name,
-        breakthrough_barrier_code:  top,
-        breakthrough_tally:         JSON.stringify(tally)
-      },
-      pipeline:'Breakthrough Barrier Finder', stage:'Diagnostic Complete'
-    })
-  }).catch(e => console.warn('Webhook error:',e));
 }
 </script>
 </body>

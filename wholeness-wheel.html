@@ -205,14 +205,8 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
       <!-- STEP 1 — Lead Capture -->
       <div class="step active" id="step-1">
         <div class="step-eyebrow">Before We Begin</div>
-        <h2>Where Should We Send Your Wheel?</h2>
-        <p class="step-intro">Your personalized radar chart and insights will be emailed to you. No spam — just your results and your next step.</p>
-        <div class="field-group"><label>First Name *</label><input type="text" id="f-fname" placeholder="Your first name" autocomplete="given-name"></div>
-        <div class="field-group"><label>Last Name</label><input type="text" id="f-lname" placeholder="Your last name" autocomplete="family-name"></div>
-        <div class="field-group"><label>Email Address *</label><input type="email" id="f-email" placeholder="your@email.com" autocomplete="email"></div>
-        <div class="field-group"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="(555) 000-0000" autocomplete="tel"></div>
+<h2>Use This Tool on Your Own</h2><p class="step-intro" role="status"><strong>Temporary notice: Responses aren’t being saved or sent.</strong> You can still see your results here. No contact details are needed.</p>
         <div class="step-nav"><span></span><button type="button" class="btn-next" onclick="goNext(1)">Begin the Assessment →</button></div>
-        <p class="consent-text">Your information is safe with us. By continuing, you consent to receive encouragement, resources, and follow-up from Kelly E. Smith and Shunammite Enterprises LLC via email and text. We will never sell or share your data, and you can opt out anytime — no hard feelings. <a href="https://www.shunammiteenterprises.com/privacy-policy" target="_blank" rel="noopener">View our Privacy Policy</a></p>
       </div>
 
       <!-- STEP 2 — Dimensions 1–3 -->
@@ -322,7 +316,7 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
         </div>
 
         <div class="confirm-banner">
-          <p>✓ <strong>Your wheel has been received.</strong> Kelly's team will follow up with your personalized next step within 2 business days.</p>
+<p>Your results are shown here. Nothing was submitted or emailed.</p>
         </div>
 
         <div class="focus-callout">
@@ -364,9 +358,7 @@ body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min
 </footer>
 
 <script>
-const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/v1/pit-22a976c3-80c4-4caa-b1e8-18bff007fe42';
 
-const lead = { firstName:'', lastName:'', email:'', phone:'' };
 const scores = { spiritual:0, emotional:0, physical:0, financial:0, relational:0, professional:0 };
 
 const DIMS = [
@@ -429,14 +421,6 @@ function showStep(id) {
 
 function goNext(from) {
   if (from === 1) {
-    const fn = document.getElementById('f-fname').value.trim();
-    const em = document.getElementById('f-email').value.trim();
-    if (!fn || !em) { alert('Please enter your first name and email to continue.'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { alert('Please enter a valid email address.'); return; }
-    lead.firstName = fn;
-    lead.lastName  = document.getElementById('f-lname').value.trim();
-    lead.email     = em;
-    lead.phone     = document.getElementById('f-phone').value.trim();
   }
   if (from === 2) {
     const missing = ['spiritual','emotional','physical'].filter(d => !scores[d]);
@@ -519,24 +503,6 @@ function showResults() {
 
   showStep('step-results');
 
-  fetch(WEBHOOK, {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({
-      contact:{ firstName:lead.firstName, lastName:lead.lastName, email:lead.email, phone:lead.phone },
-      tags:['wholeness-wheel-complete','focus-area-'+minKey],
-      customFields:{
-        wholeness_score_spiritual:   scores.spiritual,
-        wholeness_score_emotional:   scores.emotional,
-        wholeness_score_physical:    scores.physical,
-        wholeness_score_financial:   scores.financial,
-        wholeness_score_relational:  scores.relational,
-        wholeness_score_professional:scores.professional,
-        wholeness_overall_score:     pct+'%',
-        wholeness_focus_area:        focusDim.label
-      },
-      pipeline:'Wholeness Wheel', stage:'Assessment Complete'
-    })
-  }).catch(e => console.warn('Webhook error:',e));
 }
 </script>
 </body>
