@@ -41,7 +41,7 @@ header p{margin:10px 0 0;color:#e8d9bf;max-width:52ch}
 <style>
 section{padding:30px 0 10px}section[hidden]{display:none}
 .box{background:var(--pale);padding:18px 20px;border-radius:12px;margin:0 0 18px}
-.box ul{margin:0;padding-left:20px}.box li{margin:0 0 6px}
+.box ul{margin:0;padding-left:20px}.box li{margin:0 0 6px;overflow-wrap:anywhere}footer a{color:inherit;display:inline-block;padding:4px 0}
 label{display:block;font-weight:600;margin:0 0 6px}
 .f{margin:0 0 22px}.f[hidden],#ev[hidden],.box[hidden]{display:none}.f small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin:0 0 8px}
 input[type=text],input[type=email],textarea,select{width:100%;font:16px/1.5 Montserrat,system-ui,sans-serif;padding:12px 14px;border:1px solid #b9a78c;border-radius:10px;background:#fff;color:var(--ink)}
@@ -121,7 +121,7 @@ blockquote cite{display:block;margin-top:14px;font:400 15px Montserrat,sans-seri
 </section>
 </main>
 <style>footer{border-top:1px solid #dcccae;margin-top:26px;padding:18px 0 40px;font-size:13px;color:var(--soft)}</style>
-<footer><div class="in"><p>Results differ from person to person. Our programs are self-guided personal growth, not counseling, therapy or medical care. In a crisis, call or text 988, or call 911.</p><p><a href="https://www.shunammiteenterprises.com/eula">EULA &amp; Program Terms</a> &nbsp; <a href="https://www.shunammiteenterprises.com/privacy-policy">Privacy Policy</a> &nbsp; <a href="https://www.shunammiteenterprises.com/coaching-education-disclaimer">Coaching Disclaimer</a></p><p>© 2026 Shunammite Enterprises, LLC. All rights reserved.</p></div></footer>
+<footer><div class="in"><p>Results differ from person to person. Our programs are self-guided personal growth, not counseling, therapy or medical care. In a crisis in the U.S., call or text 988, or call 911. Outside the U.S., call your local emergency number or visit <a href="https://findahelpline.com">findahelpline.com</a>.</p><p><a href="https://www.shunammiteenterprises.com/eula">EULA &amp; Program Terms</a> &nbsp; <a href="https://www.shunammiteenterprises.com/privacy-policy">Privacy Policy</a> &nbsp; <a href="https://www.shunammiteenterprises.com/coaching-education-disclaimer">Coaching Disclaimer</a></p><p>© 2026 Shunammite Enterprises, LLC. All rights reserved.</p></div></footer>
 <script>
 {
 const SEND_URL="https://services.leadconnectorhq.com/hooks/l7wmKDL7olvzX4nEpTik/webhook-trigger/dqdD4tIXrxIaqBgCONbq";
@@ -191,7 +191,7 @@ function privacy(t){
  if(/(?:\d[\s().-]*){7,}/.test(t))return "Please take out the phone number.";
  if(/https?:|www\.|(^|\s)@\w/i.test(t))return "Please take out links and social media handles.";
  if(/\b\d{1,5}\s+\w+\s+(street|st|avenue|ave|road|rd|lane|ln|drive|dr|blvd|court|ct)\b/i.test(t))return "Please take out the street address.";
- if(/\b(suicid\w*|kill(ed|ing)? myself|self[- ]harm\w*)\b/i.test(t))return "Thank you for trusting us with that. Please leave it out of a public testimonial. If you're struggling right now, call or text 988, any time.";
+ if(/\b(suicid\w*|kill(ed|ing)? myself|self[- ]harm\w*)\b/i.test(t))return "Thank you for trusting us with that. Please leave it out of a public testimonial. If you're struggling right now, call or text 988 in the U.S. Outside the U.S., call your local emergency number or visit findahelpline.com.";
  if(/\b(depress\w*|bipolar|ptsd|schizo\w*|cancer|diabet\w*|medication\w*|antidepress\w*|diagnos\w*|cured|therapist|therapy)\b/i.test(t))return "Please leave out health details and medical words. Tell us how your thinking or your choices changed instead.";
  return "";
 }
