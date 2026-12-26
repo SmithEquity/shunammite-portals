@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light Checks with Wick</title>
+<meta name="claude:search" content="Five short daily check-ins for The Identity Reset Experience, one per day. A small gold oil lamp named Wick answers each choice: the flame rises when it fits and leans in when it is worth another look. Three questions a day, nothing graded. Deep plum night scene with gold windows that light up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Five short Light Checks for The Identity Reset Experience. Three questions a day. Nothing is graded.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--night:#241021;--plum:#3f173b;--lift:#54264e;--gold:#e7b23c;--soft:#e7d19a;--ink:#fbf7f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button{font:600 16px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:680px;margin:auto;padding:20px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{text-align:center}
+h1{font-size:clamp(28px,7vw,40px)}
+header p{margin:8px auto 18px;color:var(--soft);max-width:44ch}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+nav button{background:none;border:0;border-bottom:3px solid var(--lift);color:var(--soft);padding:8px 2px;font-size:14px}
+nav button[aria-current]{border-color:var(--gold);color:var(--ink)}
+</style>
+<header>
+<h1>Light Checks with Wick</h1>
+<p>Three quick questions about made-up people, never about you. Nothing is graded, and nothing is saved.</p>
+<nav aria-label="Choose a day" id="days"></nav>
+</header>
+
+<style>
+#room{background:radial-gradient(circle at 50% 46%,var(--lift),var(--plum) 42%,var(--night) 74%);margin-top:14px;padding:14px 0 0;text-align:center}
+@media (max-width:600px){#room svg{width:136px!important;height:140px!important}#wins{height:32px!important}#wins i{width:24px!important;height:32px!important}}
+#wins{display:flex;justify-content:center;gap:14px;height:44px}
+#wins i{width:32px;height:44px;border:2px solid #b48a2a;border-radius:16px 16px 0 0;background:var(--night);transition:background .6s,box-shadow .6s}
+#wins i.on{background:#f3d27a;box-shadow:0 0 22px #e7b23c99}
+#room svg{overflow:visible;width:190px;height:195px;display:block;margin:0 auto}
+#wick{transform-origin:100px 190px;transition:transform .5s ease-out}
+#flame{transform-origin:100px 92px;transition:transform .5s ease-out}
+#halo,#eyes{transition:opacity .6s,transform .4s}
+.lean #wick{transform:rotate(9deg)}.lean #flame{transform:scale(.72)}.lean #eyes{transform:translateX(5px)}
+.bright #flame{transform:scale(1.3)}.bright #halo{opacity:1}
+</style>
+<div id="room">
+<div id="wins" aria-hidden="true"></div>
+<svg viewBox="0 0 200 205" role="img" aria-label="Wick, a small gold oil lamp">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#ffdf8f" stop-opacity=".75"/><stop offset=".45" stop-color="#e7a23c" stop-opacity=".3"/><stop offset="1" stop-color="#e7a23c" stop-opacity="0"/></radialGradient></defs><circle id="halo" cx="100" cy="82" r="98" fill="url(#g)" opacity=".5"/>
+<g id="wick">
+<g id="flame"><path d="M100 34C120 58 122 74 114 86C109 93 91 93 86 86C78 74 84 58 100 34Z" fill="#e7b23c"/><path d="M100 58C109 70 109 79 105 85C102 88 98 88 95 85C91 79 92 70 100 58Z" fill="#fff3cf"/></g>
+<rect x="92" y="88" width="16" height="14" rx="3" fill="#8a6820"/>
+<path d="M146 122C178 116 178 160 142 154" fill="none" stroke="#b48a2a" stroke-width="8"/>
+<path d="M44 126C44 104 156 104 156 126C156 160 130 172 100 172C70 172 44 160 44 126Z" fill="#d4af37"/>
+<path d="M44 126C44 112 156 112 156 126C130 136 70 136 44 126Z" fill="#e7d19a"/>
+<rect x="74" y="170" width="52" height="12" rx="4" fill="#8a6820"/>
+<g id="eyes" fill="#241021"><ellipse cx="84" cy="148" rx="5" ry="7"/><ellipse cx="114" cy="148" rx="5" ry="7"/></g>
+</g>
+</svg>
+</div>
+
+<style>
+#q{font-size:clamp(20px,5.2vw,26px);margin:22px 0 16px;outline:0}
+#opts{display:grid;gap:10px}
+#opts button{background:var(--plum);border:1px solid #b48a2a;border-radius:10px;padding:13px 16px;text-align:left;font-weight:400;transition:background .2s}
+#opts button:hover:not(:disabled){background:var(--lift)}
+#opts button.fit{background:var(--soft);color:var(--night);font-weight:600;border-color:var(--soft)}
+#opts button.look{border-style:dashed}
+#opts button:disabled{cursor:default}
+#fb{min-height:54px;margin:16px 0;color:var(--soft);font-size:17px}
+#next{background:var(--gold);color:var(--night);border:0;border-radius:10px;padding:12px 26px;white-space:nowrap}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--lift);font-size:13px;color:var(--soft)}
+footer p{margin:0 0 8px}
+</style>
+<section aria-live="polite">
+<h2 id="q" tabindex="-1"></h2>
+<div id="opts"></div>
+<p id="fb"></p>
+<button id="next" hidden>Next question</button>
+</section>
+<footer>
+<p>This is guided self-reflection, not licensed care. If something heavy comes up, stop and talk with someone you trust. In a crisis, call or text 988, or call 911.</p>
+<p>© 2026 Shunammite Enterprises, LLC. All rights reserved.</p>
+</footer>
+</main>
+<script>
+{
+// Each question: [text, position of the fitting answer on screen, then three [answer, Wick's reply] pairs with the fitting one first]
+const D=[
+["Notice",[
+['Dana\'s manager asks who can stay late. Her hand goes up before she thinks. She writes, "My hand went up before I decided." What did she notice?',1,
+ ["A behavior","There it is. You caught what happened, not what's wrong with her."],
+ ["A flaw in her character","Not today. Day 1 is about what happened, not a label."],
+ ["Nothing useful","Look again. That one sentence is exactly what Day 1 asks for."]],
+["Which note is something Rae noticed, not a label?",2,
+ ['"My shoulders tightened when the email came in."',"Yes. A body, a moment, a trigger. That's noticing."],
+ ['"I always ruin things."',"That's a verdict. Try writing what happened instead."],
+ ['"I\'m just a people-pleaser."',"That's a label. Labels can wait. Notice first."]],
+["Rae sees the old message shows up mostly on Sunday nights. What's her next step today?",0,
+ ["Write it down and keep watching","Right. Today you watch. Tomorrow you name it."],
+ ["Fix it before Monday","Not yet. Fixing comes later. Today is careful watching."],
+ ["Decide it's just who she is","A pattern isn't a person. Keep watching."]]]],
+["Name",[
+["Which sentence names an agreement?",1,
+ ['"If I say no, people will leave."',"Yes. It's clear, and now it can be tested."],
+ ['"I\'m broken."',"That names you, not the agreement. Try \"If I..., then...\""],
+ ['"Mondays are hard."',"True for a lot of us. But there's no belief in it yet."]],
+['Tess writes, "I\'m a quitter." Which is a clearer way to name the agreement?',2,
+ ['"When things get hard, stopping feels safer than failing."',"Much clearer. Now you can see what it's protecting."],
+ ['"I\'ll never finish anything."',"That's a bigger label, not a clearer one."],
+ ["Leave it as it is","Naming the agreement isn't the same as naming yourself."]],
+['Mia says, "My dad never came to my games, so nobody shows up for me." Which part does she know?',0,
+ ['"My dad didn\'t come to my games."',"Yes. That part happened. The rest she concluded."],
+ ['"Nobody shows up for me."',"That's the conclusion. Ask what it rests on."],
+ ["Both are facts","One happened. The other is what she decided it meant."]]]],
+["Challenge",[
+['Joy\'s agreement is "I have to earn rest." What does today ask her to do?',2,
+ ["Look honestly at the evidence on both sides","Yes. Both sides get to speak."],
+ ["Prove it wrong as fast as she can","A rushed hearing isn't a fair one. Let both sides speak."],
+ ["Leave it alone","Familiar doesn't mean true. Today you test it."]],
+['Which is evidence against "No one listens to me"?',0,
+ ['"My sister asked my opinion on her move last week."',"That's evidence. Something real happened."],
+ ['"I feel unheard."',"That feeling matters. But it isn't evidence either way."],
+ ['"It\'s been like this forever."',"Long-standing isn't the same as true."]],
+["Jo finds some evidence that her agreement is partly true. What now?",1,
+ ["Write it down honestly. Partly true isn't the whole truth.","Yes. Honest is better than tidy."],
+ ["Give up on the reset","Partly true still leaves room to choose."],
+ ["Leave it out so the case looks better","A fair hearing keeps every piece."]]]],
+["Choose",[
+["Which reset statement fits best?",0,
+ ['"I can be kind and still be honest about what I can do."',"Yes. She believes it, and she can say it under pressure."],
+ ['"I will never care what anyone thinks again."',"Hard to believe, and harder to keep. Ground it in something true."],
+ ['"From now on, everything will go right."',"A reset doesn't promise an outcome. It gives you something to return to."]],
+["Which next step is small and specific?",2,
+ ['"If I\'m asked to stay late Thursday, I\'ll ask for an hour to check my week."',"Yes. You'll know it when you see it."],
+ ['"Do better."',"Hard to measure. Make it something you can see."],
+ ['"Change how I handle everything."',"Too big for one week. Pick one moment."]],
+["Lena picks a trusted friend to check in with. What's the friend's role?",1,
+ ["To support her choice, not make it for her","Yes. Support strengthens ownership. It doesn't replace it."],
+ ["To make the hard calls for her","The choice stays hers."],
+ ["To keep score","No scorekeeping here. Just a steady voice."]]]],
+["Establish",[
+["What order do the four movements of the practice go in?",1,
+ ["Notice, Interrupt, Replace, Practice","That's the rhythm. Catch it, pause, return to your reset, act."],
+ ["Practice, Notice, Replace, Interrupt","Close. You have to catch it before you can pause it."],
+ ["Replace, Practice, Notice, Interrupt","Start with noticing. Everything else follows."]],
+["Kim forgets her plan for three days. What does the course say about that?",2,
+ ["Coming back is part of practice. Look at what happened and the cue she missed.","Yes. Missing a day isn't failing."],
+ ["She has to start over at Day 1","No need. She just comes back."],
+ ["It means the reset didn't work","It means she's practicing. Practice includes coming back."]],
+["Which one is an interrupt?",0,
+ ["Take one breath before answering","Yes. Brief, simple, and it creates a pause."],
+ ["Rewrite the whole plan","That's too much for the moment. An interrupt is one small pause."],
+ ["Avoid that person forever","Avoiding isn't interrupting. Pause, then choose."]]]]
+];
+const $=x=>document.getElementById(x),room=$("room");
+let day=0,i=0,done=false;
+D.forEach((d,n)=>{const b=document.createElement("button");b.textContent="Day "+(n+1);b.id="day"+(n+1);b.onclick=()=>{location.hash="day-"+(n+1);go(n)};$("days").append(b)});
+const mood=m=>{room.className=m||""};
+function show(focus){
+  done=false;mood();
+  const [text,pos,...a]=D[day][1][i];
+  $("q").textContent=text;$("fb").textContent="";$("next").hidden=true;
+  const order=[1,2];order.splice(pos,0,0);
+  $("opts").replaceChildren(...order.map(k=>{
+    const b=document.createElement("button");b.textContent=a[k][0];
+    b.onclick=()=>{
+      $("fb").textContent="Wick: "+a[k][1];
+      if(k){b.className="look";b.disabled=true;mood();requestAnimationFrame(()=>mood("lean"));return}
+      mood("bright");b.className="fit";
+      $("opts").querySelectorAll("button").forEach(x=>x.disabled=true);
+      $("wins").children[i].className="on";
+      $("next").textContent=i<2?"Next question":"Finish";$("next").hidden=false;$("next").focus({preventScroll:true});
+    };return b}));
+  if(focus)$("q").focus({preventScroll:true});
+}
+function go(n){
+  day=n;i=0;$("wins").innerHTML="<i></i><i></i><i></i>";
+  [...$("days").children].forEach((b,k)=>k===n?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+  show();
+}
+$("next").onclick=()=>{
+  if(done){go(day);return}
+  if(i<2){i++;show(true);return}
+  done=true;$("opts").replaceChildren();$("q").textContent="Every window is lit.";
+  $("fb").textContent="That's Day "+(day+1)+", "+D[day][0]+". Now take the same question back to your own page.";
+  $("next").textContent="Go through it again";$("q").focus({preventScroll:true});
+};
+const fromHash=()=>{const m=/^#day-([1-5])$/.exec(location.hash);return m?m[1]-1:0};
+addEventListener("hashchange",()=>{const n=fromHash();if(n!==day)go(n)});
+go(fromHash());
+}
+</script>
+</body>
+</html>
